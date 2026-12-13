@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The Language of French Style · Live masterclass, January 28, 2027 · The French Atelier by Acadomia</title>
+<meta name="description" content="Learn to speak French with Parisian poise. A live 90-minute French masterclass with Manuela Breschi, ex-Christian Dior, and Philippe Laurent of The French Atelier by Acadomia. Thursday, January 28, 2027. Live on Zoom, with a 30-minute Q&A. $49.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#000034;--navy-deep:#00001F;--night:#05061A;--navy-soft:#12163A;
+  --gold:#C8A96B;--gold-soft:#D8BC85;--gold-deep:#A98D52;--gold-ink:#7A6230;
+  --ivory:#F3EFE9;--paper:#FAF7F1;--cream:#E9E1D2;--pink:#F3D3D9;
+  --ink:#000034;--ink-soft:#3A3F5C;
+  --on-dark:#F3EFE9;--on-dark-soft:rgba(243,239,233,.74);
+  --line:rgba(200,169,107,.34);--line-soft:rgba(200,169,107,.18);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--on-dark);background:var(--night);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+section{position:relative}
+.sec{padding:112px 0}
+.dark{background:var(--night);color:var(--on-dark)}
+.navy{background:linear-gradient(180deg,var(--navy-deep),var(--navy) 60%,var(--navy-deep))}
+.light{background:var(--ivory);color:var(--ink)}
+.paper{background:var(--paper);color:var(--ink)}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;line-height:1.04}
+h1{font-size:clamp(38px,5.35vw,78px)}
+h1,h2{text-wrap:balance}
+.tie{font-family:var(--serif);font-size:clamp(22px,2vw,30px);line-height:1.25;color:var(--ivory,#F3EFE9);margin-top:20px}
+.tie+.lede{margin-top:14px}
+h2{font-size:clamp(38px,4.6vw,68px)}
+h3{font-size:clamp(27px,2.4vw,34px);line-height:1.12}
+em.g{font-style:italic;font-weight:500;color:var(--gold-soft)}
+.light em.g,.paper em.g{color:var(--gold-ink)}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-size:15px;font-weight:500;letter-spacing:.06em;color:var(--gold-soft)}
+.kicker::before{content:"";width:36px;height:1px;background:currentColor;opacity:.8}
+.light .kicker,.paper .kicker{color:var(--gold-ink)}
+.lede{font-size:clamp(18px,1.45vw,21px);line-height:1.6;color:var(--on-dark-soft);max-width:34em}
+.light .lede,.paper .lede{color:var(--ink-soft)}
+.head{display:grid;gap:22px;margin-bottom:56px;max-width:860px}
+.head.c{margin-inline:auto;text-align:center;justify-items:center}
+
+/* one button */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 34px;border-radius:3px;
+  font-weight:600;font-size:17px;letter-spacing:.01em;color:var(--navy-deep);
+  background:linear-gradient(180deg,#E7CF9C 0%,#D0B176 46%,#B8985A 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -2px 0 rgba(88,66,24,.35) inset,0 5px 0 #6E5626,0 22px 40px -18px rgba(200,169,107,.55);
+  transition:transform .25s var(--spring),box-shadow .25s var(--ease),filter .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 0 rgba(88,66,24,.35) inset,0 7px 0 #6E5626,0 30px 48px -18px rgba(200,169,107,.7)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 0 #6E5626,0 10px 20px -14px rgba(200,169,107,.6)}
+.btn:focus-visible,.card:focus-visible,.faq summary:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn.sm{min-height:48px;padding:0 22px;font-size:16px;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 3px 0 #6E5626,0 14px 26px -16px rgba(200,169,107,.6)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.on{background:rgba(3,4,22,.95);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-color:var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.nav img{height:56px;width:auto}
+.nav nav{display:flex;gap:34px;font-size:16px;color:var(--on-dark-soft)}
+.nav nav a{position:relative;padding:6px 0;transition:color .2s}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold-soft);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav nav a:hover{color:var(--on-dark)}.nav nav a:hover::after{transform:scaleX(1)}
+
+/* hero */
+.hero{min-height:100svh;padding:132px 0 72px;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1100px 620px at 78% 30%,rgba(200,169,107,.20),transparent 62%),radial-gradient(900px 700px at 8% 100%,rgba(28,34,96,.75),transparent 60%),linear-gradient(180deg,#03041A,#00002B 55%,#05061A)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.8fr);gap:56px;align-items:center}
+.hero h1{margin:26px 0 26px}
+.hero h1 em.g{display:block}
+.hero .lede{max-width:31em}
+.hero .lede b{color:var(--on-dark);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;margin-top:38px}
+.when{font-size:17px;color:var(--on-dark-soft);line-height:1.45}
+.when b{display:block;color:var(--on-dark);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0;margin-top:52px;border-top:1px solid var(--line-soft)}
+.facts div{padding:22px 34px 0 0;margin-right:34px;border-right:1px solid var(--line-soft)}
+.facts div:last-child{border:0;margin:0;padding-right:0}
+.facts b{display:block;font-family:var(--serif);font-size:40px;font-weight:500;line-height:1;color:var(--gold-soft);font-variant-numeric:lining-nums tabular-nums}
+.facts span{display:block;margin-top:8px;font-size:15px;color:var(--on-dark-soft)}
+
+.stage{position:relative;perspective:1400px;justify-self:end;width:min(100% - 30px,440px)}
+.stage-in{position:relative;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.plate{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;box-shadow:0 60px 110px -40px rgba(0,0,0,.9),0 0 0 1px rgba(200,169,107,.3)}
+.plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,31,.08) 30%,rgba(0,0,31,.82) 100%)}
+.frame{position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--line);border-radius:4px;transform:translateZ(-40px);pointer-events:none}
+.stub{position:absolute;top:26px;right:-26px;transform:translateZ(60px);display:grid;justify-items:center;padding:16px 20px 14px;min-width:118px;background:linear-gradient(180deg,#F7F2E8,#E9E1D2);color:var(--navy);border-radius:3px;box-shadow:0 24px 44px -18px rgba(0,0,0,.75)}
+.stub small{font-size:15px;font-weight:600;letter-spacing:.08em}
+.stub b{font-family:var(--serif);font-size:74px;font-weight:500;line-height:.9;font-variant-numeric:lining-nums}
+.stub i{font-style:normal;font-size:15px;color:var(--ink-soft);margin-top:4px;padding-top:8px;border-top:1px dashed rgba(0,0,52,.3);width:100%;text-align:center}
+.name{position:absolute;left:-30px;bottom:30px;transform:translateZ(80px);display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border-radius:4px;
+  background:rgba(8,10,40,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 26px 50px -22px rgba(0,0,0,.85)}
+.name img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:1px solid var(--gold)}
+.name b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.1}
+.name span{display:block;font-size:15px;color:var(--gold-soft);margin-top:2px}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line-soft);background:var(--navy-deep);padding:20px 0}
+.mq-track{display:flex;gap:56px;width:max-content;animation:mq 46s linear infinite}
+.mq span{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--gold-soft);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* lexicon */
+.lex{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{position:relative;display:block;width:100%;height:268px;perspective:1100px;text-align:left}
+.card-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s var(--spring)}
+.card.flip .card-in{transform:rotateY(180deg)}
+@media(hover:hover){.card:hover .card-in{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;padding:26px 26px 24px;display:flex;flex-direction:column}
+.front{background:linear-gradient(160deg,#0A0E44,#000026);color:var(--on-dark);box-shadow:0 30px 50px -30px rgba(0,0,52,.7),0 0 0 1px rgba(200,169,107,.28) inset}
+.front i{font-style:normal;font-size:15px;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.front b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(34px,3vw,44px);line-height:1.02;margin-top:auto;color:#F5E6C4}
+.front span{font-size:16px;color:var(--on-dark-soft);margin-top:10px}
+.front u{text-decoration:none;position:absolute;right:22px;top:24px;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold-soft);font-size:15px}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#FBF6EA,#EBDDBE);color:var(--ink);box-shadow:0 30px 50px -30px rgba(0,0,52,.5),0 0 0 1px rgba(169,141,82,.5) inset}
+.back small{font-size:15px;color:#62501F;font-weight:500}
+.front strong{font-weight:600;color:var(--gold-2,#D8BC85)}
+.back p{font-size:17px;line-height:1.45;margin-top:8px;color:var(--ink)}
+.back q{quotes:none;display:block;margin-top:auto;font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.15;color:var(--navy)}
+.back em{display:block;font-style:normal;font-size:15px;color:var(--ink-soft);margin-top:4px}
+.lex-note{margin-top:34px;font-size:17px;color:var(--ink-soft);text-align:center}
+
+/* programme */
+.bar{display:grid;grid-template-columns:40fr 35fr 15fr 30fr;gap:6px;margin-bottom:44px}
+.bar div{position:relative;padding-top:18px;font-size:15px;color:var(--on-dark-soft)}
+.bar div::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;border-radius:2px;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.bar div:nth-child(2)::before{background:var(--gold-soft);transition-delay:.25s}
+.bar div:nth-child(3)::before{background:#EAD9B2;transition-delay:.5s}
+.bar div:nth-child(4)::before{background:var(--pink);transition-delay:.75s}
+.bar.in div::before{transform:scaleX(1)}
+.bar b{display:block;color:var(--on-dark);font-weight:500;font-size:17px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.act{display:flex;flex-direction:column;border-radius:4px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line-soft);transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
+.act:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 40px 70px -40px rgba(0,0,0,.9)}
+.act figure{aspect-ratio:16/10;overflow:hidden}
+.act img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.act:hover img{transform:scale(1.06)}
+.act-b{padding:28px 28px 30px;display:grid;gap:14px}
+.act-t{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--gold-soft)}
+.act-t b{font-family:var(--serif);font-size:30px;font-weight:500;font-style:italic}
+.act ul{list-style:none;display:grid;gap:11px;margin-top:4px}
+.act li{position:relative;padding-left:22px;font-size:17px;line-height:1.45;color:var(--on-dark-soft)}
+.act li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--gold)}
+.act li i{font-family:var(--serif);font-size:1.16em;color:#F5E6C4}
+
+/* speakers */
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.who{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 50px 80px -50px rgba(0,0,52,.45),0 0 0 1px rgba(169,141,82,.28)}
+.who figure{position:relative;min-height:420px;background:#cfc9c1}
+.who figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.who-b{padding:34px 32px;display:flex;flex-direction:column;gap:14px}
+.who-b small{font-size:15px;color:var(--gold-ink);font-weight:500}
+.who-b h3{font-size:clamp(32px,2.8vw,42px)}
+.who-b p{font-size:17px;line-height:1.55;color:var(--ink-soft)}
+.who-b .role{color:var(--ink);font-weight:500}
+.who-b .tag{margin-top:auto;padding-top:16px;border-top:1px solid rgba(169,141,82,.35);font-size:16px;color:var(--ink)}
+.who-b .tag b{font-family:var(--serif);font-style:italic;font-size:23px;font-weight:500;color:var(--gold-ink)}
+
+/* seat */
+.seat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:6px;overflow:hidden;border:1px solid var(--line);box-shadow:0 70px 120px -60px rgba(0,0,0,.95);background:linear-gradient(160deg,#0B0F48,#00001F)}
+.seat-img{position:relative;min-height:560px}
+.seat-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seat-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,31,.1),rgba(0,0,31,.75)),linear-gradient(0deg,rgba(0,0,31,.7),transparent 55%)}
+.seat-img div{position:absolute;left:36px;bottom:34px;z-index:1}
+.seat-img b{display:block;font-family:var(--serif);font-size:44px;font-weight:500;line-height:1.02}
+.seat-img span{display:block;font-size:17px;color:var(--gold-soft);margin-top:8px}
+.seat-b{padding:46px 48px 44px}
+.price{display:flex;align-items:flex-start;gap:6px;font-family:var(--serif);line-height:.86;color:#F5E6C4}
+.price sup{font-size:38px;margin-top:10px}
+.price b{font-size:128px;font-weight:500;font-variant-numeric:lining-nums}
+.price span{align-self:flex-end;font-family:var(--sans);font-size:16px;line-height:1.4;color:var(--on-dark-soft);margin:0 0 14px 14px}
+.rows{margin:26px 0 30px;border-top:1px solid var(--line-soft)}
+.rows div{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:17px;line-height:1.45}
+.rows dt{color:var(--gold-soft)}
+.rows dd{color:var(--on-dark)}
+.seat .btn{width:100%}
+.fine{margin-top:18px;font-size:15px;color:var(--on-dark-soft);text-align:center}
+.cd{display:flex;gap:10px;margin-top:22px;justify-content:center;font-variant-numeric:tabular-nums}
+.cd div{min-width:74px;padding:10px 8px 8px;text-align:center;border:1px solid var(--line-soft);border-radius:3px;background:rgba(255,255,255,.03)}
+.cd b{display:block;font-family:var(--serif);font-size:34px;font-weight:500;line-height:1;color:#F5E6C4}
+.cd span{font-size:15px;color:var(--on-dark-soft)}
+
+/* how + proof */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(169,141,82,.4)}
+.step{padding:30px 28px 0 0;margin-right:28px;border-right:1px solid rgba(169,141,82,.28)}
+.step:last-child{border:0;margin:0;padding-right:0}
+.step i{font-family:var(--serif);font-style:italic;font-size:50px;line-height:1;color:var(--gold-ink)}
+.step h3{font-size:27px;margin:14px 0 10px}
+.step p{font-size:17px;line-height:1.5;color:var(--ink-soft)}
+.proof{margin-top:72px;display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,.6fr));gap:36px;align-items:center;padding:36px 40px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(169,141,82,.28),0 40px 70px -50px rgba(0,0,52,.4)}
+.proof img{height:54px;width:auto}
+.proof p{font-size:17px;color:var(--ink-soft);margin-top:14px;line-height:1.5}
+.proof div b{display:block;font-family:var(--serif);font-size:54px;font-weight:500;line-height:1;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.proof div span{display:block;font-size:15px;color:var(--ink-soft);margin-top:8px;line-height:1.4}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+.faq details{border-bottom:1px solid var(--line-soft)}
+.faq details:first-child{border-top:1px solid var(--line-soft)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.2;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;border-right:1px solid var(--gold-soft);border-bottom:1px solid var(--gold-soft);transform:rotate(45deg);transition:transform .35s var(--ease);margin-right:6px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{padding:0 40px 26px 0;font-size:17.5px;line-height:1.6;color:var(--on-dark-soft);animation:fd .45s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+
+/* close */
+.close{min-height:78svh;display:grid;place-items:center;text-align:center;padding:120px 0;overflow:hidden}
+.close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.close::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,31,.55),rgba(0,0,31,.9))}
+.close .wrap{position:relative;z-index:2;display:grid;justify-items:center;gap:28px}
+.close h2{font-size:clamp(44px,6.4vw,104px);max-width:11em}
+.close p{font-size:19px;color:var(--on-dark-soft)}
+footer{background:#02020F;padding:56px 0 44px;border-top:1px solid var(--line-soft);font-size:16px;color:var(--on-dark-soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:26px}
+footer img{height:54px;width:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:28px}
+footer a:hover{color:var(--gold-soft)}
+footer small{display:block;width:100%;font-size:15px;opacity:.75;padding-top:22px;border-top:1px solid var(--line-soft)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+/* Manuela prestige fold */
+.mb{position:relative;overflow:hidden;padding:128px 0;background:#04051A;color:var(--on-dark)}
+.mb::before{content:"";position:absolute;inset:0;background:radial-gradient(52% 62% at 24% 48%,rgba(200,169,107,.22),transparent 70%),radial-gradient(60% 80% at 92% 10%,rgba(18,22,90,.75),transparent 70%)}
+.mb::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,169,107,.6),transparent)}
+.mb-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.mb-art{position:relative;aspect-ratio:1/1.14;width:100%;max-width:600px}
+.mb-gown{position:absolute;left:0;top:0;width:60%;aspect-ratio:3/4;border-radius:4px;overflow:hidden;box-shadow:0 60px 100px -40px #000,0 0 0 1px rgba(200,169,107,.32)}
+.mb-gown img,.mb-face img{width:100%;height:100%;object-fit:cover}
+.mb-gown::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,26,0) 60%,rgba(4,5,26,.45))}
+.mb-face{position:absolute;right:0;bottom:0;width:68%;aspect-ratio:4/5;border-radius:999px 999px 5px 5px;overflow:hidden;background:#cfc9c1;box-shadow:0 0 0 1px rgba(216,188,133,.9),0 0 0 10px #04051A,0 0 0 11px rgba(200,169,107,.35),0 50px 90px -30px #000,0 0 90px rgba(200,169,107,.28)}
+.mb-face img{object-position:50% 14%;filter:contrast(1.04) saturate(.94)}
+.mb-face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,26,0) 62%,rgba(4,5,26,.5))}
+.mb-seal{position:absolute;left:4%;bottom:7%;z-index:2;display:grid;gap:2px;padding:16px 24px 18px;background:linear-gradient(180deg,#F7F2E8,#E7DDC8);color:var(--navy);border-radius:3px;box-shadow:0 30px 50px -18px rgba(0,0,0,.8),0 0 0 1px rgba(169,141,82,.6) inset}
+.mb-seal span{font-size:15px;color:#62501F;font-weight:500}
+.mb-seal b{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.05}
+.mb-copy{display:grid;gap:22px;justify-items:start}
+.mb h2{font-size:clamp(28px,2.9vw,44px);line-height:1.12}
+.mb h2 span{display:block;font-size:clamp(58px,6.9vw,108px);line-height:.96;letter-spacing:-.015em;margin-bottom:14px}
+.mb h2 em{display:block}
+.mb-pull{font-family:var(--serif);font-size:clamp(24px,2.1vw,31px);line-height:1.25;color:var(--on-dark);padding-left:22px;border-left:2px solid var(--gold);max-width:22em}
+.mb-creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-block:1px solid rgba(200,169,107,.3);margin-top:6px}
+.mb-creds div{padding:22px 22px 22px 0}
+.mb-creds div+div{padding-left:22px;border-left:1px solid rgba(200,169,107,.3)}
+.mb-creds b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.5vw,38px);line-height:1.05;color:var(--gold-soft);font-variant-numeric:lining-nums}
+.mb-creds span{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--on-dark-soft)}
+.mb-houses{font-size:17px;line-height:1.5;color:var(--on-dark-soft)}
+.mb-houses i{font-family:var(--serif);font-size:22px;color:var(--on-dark)}
+.mb-cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:6px}
+.sp.one{grid-template-columns:1fr;max-width:940px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.bar div::before{transform:scaleX(1)}}
+
+@media(max-width:1080px){
+  .mb-grid{grid-template-columns:1fr;gap:56px}.mb-art{margin-inline:auto}
+  .hero-grid{grid-template-columns:1fr;gap:48px}.stage{justify-self:center;width:min(100% - 56px,460px);order:-1}
+  .lex{grid-template-columns:repeat(2,1fr)}
+  .acts{grid-template-columns:1fr}.act{display:grid;grid-template-columns:minmax(0,.42fr) 1fr}.act figure{aspect-ratio:auto;min-height:100%}
+  .sp{grid-template-columns:1fr}
+  .seat{grid-template-columns:1fr}.seat-img{min-height:300px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}.step:nth-child(2){border:0;margin:0;padding-right:0}
+  .proof{grid-template-columns:repeat(3,1fr)}.proof>div:first-child{grid-column:1/-1}
+  .faq-grid{grid-template-columns:1fr;gap:36px}
+  .nav nav{display:none}
+}
+@media(max-width:640px){
+  body{font-size:16.5px}
+  .wrap{width:calc(100% - 40px)}
+  .sec{padding:76px 0}
+  .head{margin-bottom:38px;gap:16px}
+  .nav .wrap{height:66px}.nav img{height:36px}
+  .hero{padding:92px 0 56px;min-height:0}
+  .hero h1{margin:20px 0 20px}
+  .cta-row{margin-top:28px;gap:16px}.cta-row .btn{width:100%}
+  .facts{grid-template-columns:1fr 1fr;margin-top:36px}
+  .facts div{padding:18px 0 4px;margin:0;border-right:0}
+  .facts b{font-size:34px}
+  .stage{width:calc(100% - 28px)}.plate{aspect-ratio:1/1}.plate img{object-position:50% 12%}.hm{display:none}.btn.sm{white-space:nowrap;padding:0 18px}
+  .hero-grid{gap:44px}
+  .stub{right:-14px;top:18px;min-width:98px;padding:12px 14px 10px}.stub b{font-size:58px}
+  .name{left:-14px;bottom:20px;padding:10px 16px 10px 10px;gap:12px}.name img{width:54px;height:54px}.name b{font-size:22px}
+  .frame{inset:-10px 10px 10px -10px}
+  .mq span{font-size:24px;gap:36px}.mq-track{gap:36px}
+  .lex{gap:12px}.card{height:288px}.face{padding:18px 16px 18px}
+  .front b{font-size:29px}.front span{font-size:15px}.front u{right:14px;top:16px}
+  .back p{font-size:16px;line-height:1.36;margin-top:6px}.back q{font-size:20px}.back em{font-size:14.5px}
+  .bar{grid-template-columns:1fr 1fr;row-gap:22px}
+  .act{display:flex}.act figure{aspect-ratio:5/2;min-height:0}.act-b{padding:22px 20px 24px}
+  .who{grid-template-columns:1fr}.who figure{min-height:0;aspect-ratio:4/3}.who-b{padding:26px 22px 28px}
+  .seat-b{padding:30px 22px 30px}.price b{font-size:104px}
+  .rows div{grid-template-columns:92px 1fr;gap:12px;font-size:16.5px}
+  .seat-img b{font-size:34px}.seat-img div{left:22px;bottom:22px}
+  .cd div{min-width:0;flex:1}
+  .steps{grid-template-columns:1fr;row-gap:0;border-top:0}
+  .step{border-right:0;margin:0;padding:24px 0;border-top:1px solid rgba(169,141,82,.4)}
+  .proof{grid-template-columns:1fr 1fr 1fr;gap:20px;padding:26px 20px;margin-top:48px}.proof div b{font-size:38px}.proof div span{font-size:15px}
+  .close .kicker::before{display:none}.close .kicker{justify-content:center;text-align:center}
+  .mb{padding:76px 0}.mb-grid{gap:40px}.mb h2 span{font-size:52px}.mb-seal{left:0;bottom:5%;padding:12px 16px 14px}.mb-seal b{font-size:24px}
+  .mb-creds{grid-template-columns:1fr}.mb-creds div,.mb-creds div+div{padding:16px 0;border-left:0}.mb-creds div+div{border-top:1px solid rgba(200,169,107,.3)}.mb-creds b{font-size:30px}.mb-creds span{margin-top:4px}
+  .mb-cta .btn{width:100%}
+  .faq summary{font-size:23px;padding:20px 0}.faq details p{padding-right:0;font-size:16.5px}
+  .close{min-height:0;padding:96px 0}.close .btn{width:100%}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="The French Atelier by Acadomia"><img src="assets/logo-white.png" alt="The French Atelier by Acadomia" width="527" height="165"></a>
+    <nav aria-label="Page">
+      <a href="#manuela">Manuela Breschi</a><a href="#words">The words</a><a href="#programme">Programme</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="btn sm" href="#seat"><span>Reserve<span class="hm"> my seat</span> · $49</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker rv">Live French masterclass · Thursday, January 28, 2027</p>
+      <h1 class="rv d1">Learn to speak French <em class="g">with Parisian poise.</em></h1>
+      <p class="tie rv d2">The language and the style, taught together.</p>
+      <p class="lede rv d2"><b>Manuela Breschi</b>, ex-Christian Dior, shows you the style. <b>Philippe Laurent</b> teaches you the French that carries it. Ninety minutes live on Zoom, then thirty for your questions.</p>
+      <div class="cta-row rv d3">
+        <a class="btn" href="#seat">Reserve my seat · $49 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <p class="when"><b>Thursday, January 28, 2027</b>12:00 PM ET · Live on Zoom</p>
+      </div>
+      <div class="facts rv d3">
+        <div><b>90</b><span>minutes live</span></div>
+        <div><b>30</b><span>minutes of Q&amp;A</span></div>
+        <div><b>2</b><span>speakers</span></div>
+        <div><b>$49</b><span>per seat</span></div>
+      </div>
+    </div>
+    <div class="stage rv d2" id="stage">
+      <div class="stage-in" id="stageIn">
+        <span class="frame" aria-hidden="true"></span>
+        <div class="plate"><img src="assets/fa-06-dior.jpg" alt="A cream bar jacket and full black skirt on a dress form in a Paris atelier" width="800" height="1000" fetchpriority="high"></div>
+        <div class="stub" aria-label="Thursday, January 28, live on Zoom"><small>January</small><b>28</b><i>Live on Zoom</i></div>
+        <div class="name"><img src="assets/manuela.jpg" alt="" width="136" height="136"><div><b>Manuela Breschi</b><span>Formerly at Christian Dior</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-track">
+  <span>chic</span><span>haute couture</span><span>atelier</span><span>silhouette</span><span>prêt-à-porter</span><span>savoir-faire</span><span>élégance</span><span>je ne sais quoi</span><span>boutique</span><span>à la mode</span>
+  <span>chic</span><span>haute couture</span><span>atelier</span><span>silhouette</span><span>prêt-à-porter</span><span>savoir-faire</span><span>élégance</span><span>je ne sais quoi</span><span>boutique</span><span>à la mode</span>
+</div></div>
+
+<section class="mb" id="manuela">
+  <div class="wrap mb-grid">
+    <div class="mb-art rv">
+      <figure class="mb-gown"><img src="assets/card-fashion.jpg" alt="A navy and gold couture gown in a candlelit French gallery" width="900" height="1200" loading="lazy"></figure>
+      <figure class="mb-face"><img src="assets/manuela.jpg" alt="Manuela Breschi" width="900" height="1125" loading="lazy"></figure>
+      <p class="mb-seal"><span>Formerly at</span><b>Christian Dior</b></p>
+    </div>
+    <div class="mb-copy">
+      <p class="kicker rv">Your fashion speaker</p>
+      <h2 class="rv d1"><span>Manuela Breschi</span><em class="g">opens the doors of French fashion.</em></h2>
+      <p class="mb-pull rv d2">From Christian Dior to recruiting creative talent for luxury brands.</p>
+      <p class="lede rv d2">For more than 20 years she has recruited the creative talent behind luxury brands. Today she teaches Fashion and Art at The French Atelier by Acadomia.</p>
+      <div class="mb-creds rv d3">
+        <div><b>Christian Dior</b><span>formerly with the house</span></div>
+        <div><b>20+ years</b><span>recruiting creative talent for luxury brands</span></div>
+        <div><b>ESSEC MBA</b><span>ESSEC Business School</span></div>
+      </div>
+      <p class="mb-houses rv d3">Her classes at The French Atelier: <i>Coco Chanel, Christian Dior, Yves Saint Laurent, Hubert de Givenchy.</i></p>
+      <div class="mb-cta rv d3">
+        <a class="btn" href="#seat">Reserve my seat · $49 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <p class="when"><b>She opens the masterclass</b>Thursday, January 28, 2027</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="words">
+  <div class="wrap">
+    <div class="head c">
+      <p class="kicker rv">Start with what you know</p>
+      <h2 class="rv d1">You already speak <em class="g">eight words of French.</em></h2>
+      <p class="lede rv d2">Fashion carried French into English. Turn each card to see how Paris really says it, and what it means there.</p>
+    </div>
+    <div class="lex" id="lex">
+      <button class="card rv" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>01</i><u aria-hidden="true">↻</u><b>chic</b><span>sheek</span></span><span class="face back"><small>Stylish, without trying</small><p>The highest compliment in Paris is that it looks effortless.</p><q>C’est très chic.</q><em>That is very stylish.</em></span></span></button>
+      <button class="card rv d1" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>02</i><u aria-hidden="true">↻</u><b>haute couture</b><span>oht koo-<strong>tewr</strong></span></span><span class="face back"><small>Literally, high sewing</small><p>Clothes made by hand, to one client’s measurements.</p><q>C’est de la haute couture.</q><em>That is haute couture.</em></span></span></button>
+      <button class="card rv d2" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>03</i><u aria-hidden="true">↻</u><b>atelier</b><span>ah-tuh-<strong>lyay</strong></span></span><span class="face back"><small>The workshop</small><p>The room where the work is done. It is also our name.</p><q>Bienvenue à l’atelier.</q><em>Welcome to the workshop.</em></span></span></button>
+      <button class="card rv d3" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>04</i><u aria-hidden="true">↻</u><b>silhouette</b><span>see-loo-<strong>et</strong></span></span><span class="face back"><small>The outline of a figure</small><p>Named after Étienne de Silhouette, a French finance minister in 1759.</p><q>Quelle silhouette !</q><em>What a line!</em></span></span></button>
+      <button class="card rv" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>05</i><u aria-hidden="true">↻</u><b>prêt-à-porter</b><span>preh-tah-por-<strong>tay</strong></span></span><span class="face back"><small>Ready to wear</small><p>Three small words. Say them as one, the way the French link sounds.</p><q>Du prêt-à-porter.</q><em>Ready-to-wear clothing.</em></span></span></button>
+      <button class="card rv d1" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>06</i><u aria-hidden="true">↻</u><b>savoir-faire</b><span>sav-wahr-<strong>fair</strong></span></span><span class="face back"><small>Knowing how to do</small><p>The skill in the hands. Every French house guards its own.</p><q>Elle a du savoir-faire.</q><em>She has the know-how.</em></span></span></button>
+      <button class="card rv d2" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>07</i><u aria-hidden="true">↻</u><b>élégance</b><span>ay-lay-<strong>gahnss</strong></span></span><span class="face back"><small>Elegance</small><p>Same word, new music. The stress falls on the last syllable.</p><q>Quelle élégance !</q><em>Such elegance!</em></span></span></button>
+      <button class="card rv d3" type="button" aria-pressed="false"><span class="card-in"><span class="face front"><i>08</i><u aria-hidden="true">↻</u><b>je ne sais quoi</b><span>zhuh nuh say <strong>kwah</strong></span></span><span class="face back"><small>Literally, I don’t know what</small><p>The quality you can feel and cannot name.</p><q>Un je ne sais quoi.</q><em>A certain something.</em></span></span></button>
+    </div>
+    <p class="lex-note rv">On January 28 you learn the sentences that go around them.</p>
+  </div>
+</section>
+
+<section class="sec navy" id="programme">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker rv">What you will learn</p>
+      <h2 class="rv d1">Two hours, live. <em class="g">Three acts and your questions.</em></h2>
+      <p class="lede rv d2">Taught in English, with every French word said slowly, explained, and repeated with you.</p>
+    </div>
+    <div class="bar" id="bar">
+      <div><b>Act I · 40 min</b>Inside the maison</div>
+      <div><b>Act II · 35 min</b>The French of style</div>
+      <div><b>Act III · 15 min</b>Your first phrases</div>
+      <div><b>Q&amp;A · 30 min</b>Both speakers, live</div>
+    </div>
+    <div class="acts">
+      <article class="act rv">
+        <figure><img src="assets/capsule-chanel.jpg" alt="A black dress on a form in a sunlit Paris sewing room" width="1200" height="896" loading="lazy"></figure>
+        <div class="act-b">
+          <p class="act-t"><b>Act I</b><span>With Manuela Breschi</span></p>
+          <h3>Inside the maison.</h3>
+          <ul>
+            <li>How a French fashion house works, from the first sketch to the fitting.</li>
+            <li>The working words of the atelier: <i>toile, essayage, défilé, petites mains.</i></li>
+            <li>The unwritten rules of French elegance, and why less wins.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="act rv d1">
+        <figure><img src="assets/fa-08-givenchy.jpg" alt="A little black dress with pearls in a Paris boutique window" width="800" height="1000" loading="lazy"></figure>
+        <div class="act-b">
+          <p class="act-t"><b>Act II</b><span>With Philippe Laurent</span></p>
+          <h3>The French of style.</h3>
+          <ul>
+            <li>The sounds that make French sound French: the r, the nasal vowels, the silent endings.</li>
+            <li><i>Tu</i> or <i>vous</i>: the politeness code, and when to switch.</li>
+            <li>How to give and receive a compliment the French way.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="act rv d2">
+        <figure><img src="assets/fa-05-chanel.jpg" alt="A tweed jacket, pearls and a quilted bag on a Paris staircase" width="800" height="1000" loading="lazy"></figure>
+        <div class="act-b">
+          <p class="act-t"><b>Act III</b><span>Together, out loud</span></p>
+          <h3>Your first phrases.</h3>
+          <ul>
+            <li>Walk into a Paris boutique: greet, ask, try on, thank.</li>
+            <li>Say what you like, in a full French sentence.</li>
+            <li>Leave with the phrases from class, ready to use.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="speakers">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker rv">Your French teacher</p>
+      <h2 class="rv d1">Philippe Laurent gives you <em class="g">the French that carries it.</em></h2>
+    </div>
+    <div class="sp one">
+      <article class="who rv">
+        <figure><img src="assets/philippe.jpg" alt="Philippe Laurent" width="1200" height="1200" loading="lazy"></figure>
+        <div class="who-b">
+          <small>Academic Director, The French Atelier</small>
+          <h3>Philippe Laurent</h3>
+          <p class="role">Senior French teacher, live from West Paris.</p>
+          <p>Over 15 years abroad and a deep passion for French history. His lessons always link grammar to cultural meaning.</p>
+          <p class="tag"><b>Act II</b> · The French of style</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="seat">
+  <div class="wrap">
+    <div class="head c">
+      <p class="kicker rv">Reserve your seat</p>
+      <h2 class="rv d1">One evening in Paris, <em class="g">from your own screen.</em></h2>
+    </div>
+    <div class="seat rv">
+      <div class="seat-img">
+        <img src="assets/fa-07-ysl.jpg" alt="A black tuxedo on a dress form, the Eiffel Tower lit at night behind it" width="800" height="1000" loading="lazy">
+        <div><b>The Language<br>of French Style</b><span>A French Atelier live masterclass</span></div>
+      </div>
+      <div class="seat-b">
+        <div class="price"><sup>$</sup><b>49</b><span>per seat<br>prices in USD</span></div>
+        <dl class="rows">
+          <div><dt>Date</dt><dd>Thursday, January 28, 2027 · 12:00 PM ET</dd></div>
+          <div><dt>Format</dt><dd>Live on Zoom with Manuela Breschi and Philippe Laurent</dd></div>
+          <div><dt>Length</dt><dd>90 minutes, then a 30-minute live Q&amp;A</dd></div>
+          <div><dt>Language</dt><dd>Taught in English. No French needed to start.</dd></div>
+          <div><dt>You learn</dt><dd>The words, sounds and manners of French style, and your first phrases</dd></div>
+        </dl>
+        <a class="btn" href="#seat" id="buy">Reserve my seat · $49 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <p class="fine" id="fine">Enrollment opens January 7, 2027.</p>
+        <div class="cd" id="cd" aria-label="Time until the masterclass">
+          <div><b id="cdD">46</b><span>days</span></div><div><b id="cdH">00</b><span>hours</span></div><div><b id="cdM">00</b><span>minutes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker rv">How it works</p>
+      <h2 class="rv d1">From your seat <em class="g">to your first French sentence.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><i>I.</i><h3>Reserve your seat.</h3><p>Pay $49 securely. Your confirmation arrives by email.</p></div>
+      <div class="step rv d1"><i>II.</i><h3>Get your Zoom link.</h3><p>It lands in your inbox before class. Nothing else to install.</p></div>
+      <div class="step rv d2"><i>III.</i><h3>Join us live.</h3><p>Ninety minutes with Manuela and Philippe, on any screen you own.</p></div>
+      <div class="step rv d3"><i>IV.</i><h3>Ask your questions.</h3><p>Stay for thirty minutes of live Q&amp;A with both speakers.</p></div>
+    </div>
+    <div class="proof rv">
+      <div><img src="assets/acadomia-blue.png" alt="Acadomia" width="1600" height="478" loading="lazy"><p>The French Atelier is the online French school of Acadomia, founded in Paris in 1989.</p></div>
+      <div><b data-n="1989">1989</b><span>Acadomia founded in Paris</span></div>
+      <div><b data-n="35">35</b><span>years of French educational excellence</span></div>
+      <div><b>12</b><span>learners at most in each live course class</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec navy faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="head" style="margin:0">
+      <p class="kicker rv">Questions</p>
+      <h2 class="rv d1">Before you <em class="g">reserve.</em></h2>
+    </div>
+    <div class="rv">
+      <details open><summary>Do I need to speak French?</summary><p>No. The masterclass is taught in English. Every French word and phrase is said slowly, explained, and repeated with you.</p></details>
+      <details><summary>Is this a fashion course or a French class?</summary><p>It is a French language masterclass. Fashion is the way in: the words, the manners and the sounds you already half know.</p></details>
+      <details><summary>Is it live?</summary><p>Yes. It runs live on Zoom on Thursday, January 28, 2027 at 12:00 PM ET: 90 minutes, followed by a 30-minute Q&amp;A.</p></details>
+      <details><summary>Who teaches it?</summary><p>Manuela Breschi, fashion and luxury instructor at The French Atelier, and Philippe Laurent, its Academic Director and a senior French teacher.</p></details>
+      <details><summary>What comes after the masterclass?</summary><p>If you want to keep going, The French Atelier teaches live, small-group French courses from complete beginner upward, certified by Acadomia.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <img src="assets/bg-staircase.jpg" alt="" width="1100" height="1473" loading="lazy">
+  <div class="wrap">
+    <p class="kicker rv">Thursday, January 28, 2027 · Live on Zoom</p>
+    <h2 class="rv d1">Learn to speak French <em class="g">with Parisian poise.</em></h2>
+    <a class="btn rv d2" href="#seat">Reserve my seat · $49 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-gold.png" alt="The French Atelier by Acadomia" width="527" height="165" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="https://www.frenchatelierlive.com/">frenchatelierlive.com</a>
+      <a href="https://www.frenchatelierlive.com/courses.html">French courses</a>
+      <a href="https://www.frenchatelierlive.com/contact.html">Contact</a>
+      <a href="mailto:advisor@eTeacherGroup.com">advisor@eTeacherGroup.com</a>
+    </nav>
+    <small>The French Atelier by Acadomia. The Language of French Style is a live online masterclass held on Zoom.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onS(){nav.classList.toggle('on',window.scrollY>24)}onS();window.addEventListener('scroll',onS,{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,#bar').forEach(function(el){io.observe(el)});
+
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('click',function(){var f=c.classList.toggle('flip');c.setAttribute('aria-pressed',f)})});
+
+  var st=document.getElementById('stage'),si=document.getElementById('stageIn');
+  if(st&&window.matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+    st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;si.style.transform='rotateY('+(x*9).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg)'});
+    st.addEventListener('pointerleave',function(){si.style.transform=''});
+  }
+
+  var T=Date.UTC(2027,0,28,17,0,0),d=document.getElementById('cdD'),h=document.getElementById('cdH'),m=document.getElementById('cdM');
+  function tick(){var s=Math.max(0,T-Date.now())/1000;d.textContent=Math.floor(s/86400);h.textContent=('0'+Math.floor(s%86400/3600)).slice(-2);m.textContent=('0'+Math.floor(s%3600/60)).slice(-2)}
+  tick();setInterval(tick,30000);
+
+  var fine=document.getElementById('fine');
+  document.getElementById('buy').addEventListener('click',function(e){e.preventDefault();fine.style.color='#F5E6C4';fine.textContent='Enrollment opens January 7, 2027. Checkout is not open yet.'});
+})();
+</script>
+</body></html>

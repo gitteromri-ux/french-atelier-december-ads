@@ -15,6 +15,8 @@
 @media(max-width:960px){.master{grid-template-columns:repeat(3,1fr);gap:6px;padding-bottom:9px}.master button{padding:12px 2px}.top span{display:none}.top h1{font-size:28px}}
 @media(max-width:600px){.master{width:95%}.master button{font-size:15px;min-height:52px;padding:5px}.top{padding:9px 0;gap:12px;width:94%}.top img{width:94px}.top h1{font-size:22px;padding-left:12px}#tools,#tools a{font-size:12px}#tools{padding:5px 2%;gap:5px}}
 @media(max-width:600px){.top h1{font-size:clamp(16px,4.8vw,22px)}.top h1 i{white-space:nowrap}}
+@media(min-width:961px){.master{grid-template-columns:repeat(6,1fr) 1.65fr}.master button{font-size:clamp(16px,1.24vw,21px);padding:10px 4px}#manuella{font-size:clamp(14px,1.08vw,19px);text-wrap:balance}}
+@media(max-width:960px){#manuella{grid-column:1/-1;min-height:40px;font-size:clamp(13px,3.6vw,17px)}}
 @media(prefers-reduced-motion:reduce){.master button{transition:none}}
 </style></head><body><div id="stage"><header><div class="top"><img src="logo-white.png" alt="French Atelier by Acadomia"><h1>French courses <i>December 2026</i></h1><span>Campaign preview</span></div>
 <div class="master" role="tablist" aria-label="December campaign">
@@ -24,6 +26,7 @@
 <button id="entry" role="tab" data-page="course/christmas/enter.html#enter">Entry Forms</button>
 <button id="checkout" role="tab" data-page="course/index.html?preview=checkout">Checkout</button>
 <button id="offer" role="tab" data-page="course/culture/index.html">Thank-You Offer</button>
+<button id="manuella" role="tab" data-page="manuella/index.html">MASTEROCLASS CULTURE FUNNEL MANUELLA</button>
 </div></header>
 <div id="pane" role="tabpanel" hidden><div id="tools"><span id="notice"></span><a id="rules" href="course/christmas/terms.html" target="_blank" hidden>Draft rules ↗</a><a id="expand" target="_blank">Full screen ↗</a></div></div></div>
 <main role="tabpanel" id="gallery"><div id="filters"><nav></nav><div id="count"></div></div><div style="margin:0 0 16px;color:#795722;font-size:14px">Illustrative classes · UGC scenes are dramatizations, not student testimonials.</div><section></section></main>
@@ -37,6 +40,7 @@ function switchTab(){
  if(!gallery.hidden)return;
  pane.setAttribute('aria-labelledby',current.id);
  document.querySelector('#notice').textContent=({store:'Store preview · Use sample details only',checkout:'Demo · No payment or CRM submission',offer:'Demo · $129 with DECCULTURE',entry:'Demo · Entries not saved',christmas:'Campaign preview'})[current.id];
+ if(current.id==='manuella')document.querySelector('#notice').textContent='The Language of French Style · Preview';
  document.querySelector('#rules').hidden=!['entry','christmas'].includes(current.id);
  document.querySelector('#expand').href=current.dataset.page;
  const frame=document.createElement('iframe');frame.title=current.textContent;frame.id='screen';frame.allow='autoplay; fullscreen; clipboard-write';frame.src=current.dataset.page;pane.append(frame)
