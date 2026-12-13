@@ -12,22 +12,24 @@ const priority=['ugc1','ugc2','see-hear','philippe'];const rank=id=>priority.inc
 films.sort((a,b)=>rank(a.id)-rank(b.id));for(const {id,title,group,intro} of films){
 let file='media/'+id,box=document.createElement('article');box.dataset.group=group;const caption=id==='ugc1'||id==='ugc2'?(id==='ugc1'?'You practiced your order. Then the waiter asks, “Vous avez choisi ?” Still deciding? Try “Pas encore.” It means “Not yet.”':'You’ve said where you live. How do you keep the conversation going? Add “Et vous ?” Two words that invite the other person to answer.')+'\n\nPractice conversations like this in French Atelier’s live online classes, with a teacher and a small group.\n\n$79 for the first month, then 4 payments of $179 ($795 total). Code: XMASINPARIS.':intro+'\n\n'+(group==='Giveaway'?captions.prize:captions.course+(id==='xmas-vendome'?'\n\nEligible enrollments using the code enter automatically through December 18. '+captions.prize:''));
 box.innerHTML='<video aria-label="'+title+'" muted loop playsinline controls preload="none" data-src="'+file+'.mp4?v=atelier31c"></video><small>'+group+(id.startsWith('ugc')?' · AI presenter':'')+'</small><h2>'+title+'</h2><footer><a download href="'+file+'.mp4?v=atelier31c">Video ↓</a><a download href="'+file+'.jpg?v=atelier31c">JPG ↓</a><button>Copy caption</button></footer><details><summary>Ad copy</summary><p></p></details>';box.querySelector('p').textContent=caption;
-const movie=box.querySelector('video');movie.defaultMuted=true;movie.muted=true;watch.observe(movie);
-const listen=document.createElement('button');listen.textContent='Play with sound';listen.className='listen';
-listen.onclick=async()=>{if(!movie.muted&&!movie.paused){movie.muted=true;return}
-if(!movie.src)movie.src=movie.dataset.src;movie.currentTime=0;movie.muted=false;
+const movie=box.querySelector('video');movie.poster=file+'.jpg?v=atelier31c';movie.controls=false;movie.loop=false;movie.tabIndex=0;
+const bar=document.createElement('div');bar.className='playbar';bar.innerHTML='<button>Play with sound</button><button>Play muted</button>';movie.after(bar);
+const [audio,silent]=bar.children;
+const start=async mute=>{for(const v of document.querySelectorAll('video'))if(v!==movie&&!v.paused)v.pause();
+if(!movie.hasAttribute('src'))movie.src=movie.dataset.src;movie.muted=mute;movie.controls=true;
 try{await movie.play()}catch{movie.controls=true}};
-const reflect=()=>listen.textContent=movie.muted||movie.paused?'Play with sound':'Mute';
-for(const ev of ['volumechange','play','pause'])movie.addEventListener(ev,reflect);
-box.querySelector('h2').before(listen);
+audio.onclick=()=>start(false);silent.onclick=()=>start(true);
+movie.addEventListener('click',e=>{if(!movie.controls){e.preventDefault();start(false)}});
+movie.onkeydown=e=>{if(!movie.controls&&['Enter',' '].includes(e.key)){e.preventDefault();start(false)}};
+movie.onended=()=>{movie.controls=false;movie.removeAttribute('src');movie.load()};
+const reflect=()=>{audio.textContent=movie.paused?'Play with sound':movie.muted?'Sound on':'Pause';silent.textContent=movie.paused?'Play muted':movie.muted?'Pause':'Mute'};
+audio.onclick=()=>!movie.paused&&!movie.muted?movie.pause():start(false);
+silent.onclick=()=>!movie.paused&&movie.muted?movie.pause():start(true);
+for(const ev of ['volumechange','play','pause','emptied'])movie.addEventListener(ev,reflect);
 box.querySelector('footer button').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(caption);b.textContent='Copied';setTimeout(()=>b.textContent='Copy caption',1600)}catch{box.querySelector('details').open=true;getSelection().selectAllChildren(box.querySelector('p'))}};grid.append(box)}
 for(const item of ['All',...new Set(films.map(f=>f.group))]){let bt=document.createElement('button');bt.textContent=item+' '+films.filter(f=>item==='All'||f.group===item).length;bt.onclick=()=>{for(const other of nav.children)other.setAttribute('aria-pressed',bt===other);let n=0;for(const box of grid.children){box.hidden=item!=='All'&&box.dataset.group!==item;if(box.hidden)box.querySelector('video').pause();else n++}document.querySelector('#count').textContent=n+' reels'};nav.append(bt)}nav.firstChild.click()});
-const watch=new IntersectionObserver(items=>items.forEach(({target:v,intersectionRatio:ratio})=>{
-if(ratio>=.23){if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{if(v.paused)v.controls=true})}
-else if(!v.paused){v.pause();v.muted=true}
-}),{threshold:[0,.23]});
-document.addEventListener('volumechange',e=>{if(!e.target.muted)document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.muted=true})},true);
-document.querySelector('.top span').textContent='Reels play muted · Play with sound to restart';
-const sty=document.createElement('style');sty.textContent='button.listen{display:block;color:#000034;padding:8px 0;margin:4px 0 3px;border:0;border-radius:0;border-bottom:1px solid #b79c62;font-size:14px}small{display:block;margin-top:9px}@media(max-width:850px){nav{flex-wrap:wrap;gap:6px}nav button{padding:8px 10px;font-size:12px}}';document.head.append(sty);
+document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()}),true);
+document.querySelector('.top span').textContent='Choose a reel · Play with sound or muted';
+const sty=document.createElement('style');sty.textContent='video{cursor:pointer}.playbar{display:flex;gap:7px;margin:9px 0}.playbar button{flex:1;padding:12px 2px;font-size:13px}.playbar button:first-child{background:#000034;color:white;flex:1.22}small{display:block;margin-top:14px}@media(max-width:850px){nav{flex-wrap:wrap;gap:6px}nav button{padding:8px 10px;font-size:12px}}';document.head.append(sty);
 const rating=document.createElement('p');rating.innerHTML='Rating shown in the videos: <a style="background:none;color:inherit;border:0;padding:0;text-decoration:underline" href="https://www.trustpilot.com/review/eteachergroup.com">eTeacher Group on Trustpilot</a> · 4.8/5 at production.';grid.after(rating);
 </script></body></html>
