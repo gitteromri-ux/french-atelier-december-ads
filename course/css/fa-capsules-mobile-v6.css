@@ -1,0 +1,616 @@
+/* ==== css/fa-capsules-mobile-v6.css (2026-11-02) ====
+   Culture Capsules phone layout rebuild. CSS only. Tracking, checkout, attribution and all JS untouched.
+   - Header scrolls away; promo strip is one compact line; floating CTA is a small pill. ~90px fixed instead of 240px.
+   - Every horizontal swipe slider becomes a vertical stack (or a 2-column grid). Nothing is ever cut off.
+   - Hero fits in the first screen with the CTA visible. Section rhythm tightened. Large type kept.
+   - Pricing: cards stacked full width, plain-text payment logos, badge without pill. */
+@media (max-width: 767px) {
+
+  /* ---------- fixed chrome budget ---------- */
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip { height: 40px !important; padding: 0 40px 0 12px !important; gap: 8px !important; justify-content: flex-start !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-code { height: 24px !important; padding: 0 8px !important; font-size: 12px !important; letter-spacing: .08em !important; animation: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-code svg { display: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-msg { font-size: 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-msg .long,
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-msg .short { display: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-ends { font-size: 13px !important; gap: 5px !important; margin-left: auto !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-ends i { display: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-cta { display: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-x { width: 34px !important; height: 40px !important; right: 2px !important; top: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip::before { animation: none !important; display: none !important; }
+
+  /* header: part of the page, not pinned. The hero already reserves room for it. */
+  html:root:root:root:root:root:root:root body#fa.cap-page .site-header,
+  html:root:root:root:root:root:root:root body#fa.cap-page .site-header.scrolled { position: absolute !important; top: var(--fa-top, 0px) !important; left: 0 !important; right: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; height: 64px !important; min-height: 0 !important; z-index: 60 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .site-header .nav { height: 64px !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .site-header .nav-logo-img { height: 36px !important; width: auto !important; }
+
+  /* floating CTA: one small pill, bottom right */
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta,
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta.is-visible { left: auto !important; right: 14px !important; bottom: 14px !important; top: auto !important; width: auto !important; max-width: calc(100% - 28px) !important; border-radius: 999px !important; background: #0B1340 !important; border: 1px solid rgba(255,255,255,.14) !important; box-shadow: 0 10px 28px rgba(0,0,31,.45) !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta .fa-cta-text { display: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta .fa-cta-pill { margin: 0 !important; padding: 0 18px 0 16px !important; height: 46px !important; border-radius: 999px !important; gap: 7px !important; font-size: 15px !important; background: linear-gradient(180deg,#5EB6FF 0%,#2E8BE6 100%) !important; color: #06243F !important; box-shadow: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta .fa-cta-pill::before { content: "Enroll"; font-weight: 800; font-size: 15px; letter-spacing: .01em; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta .fa-cta-pill .price { font-size: 15px !important; font-weight: 600 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta .fa-cta-pill .price::before { content: "· "; font-weight: 400; opacity: .6; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta .fa-cta-pill .mo { font-size: 12px !important; font-weight: 600 !important; opacity: .8 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-float-cta .fa-cta-arrow { width: 16px !important; height: 16px !important; color: #06243F !important; }
+
+  /* ---------- kill every horizontal swipe slider ---------- */
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-sl-bar,
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-sl-next,
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-sl-hint,
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-sl-tabs { display: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-sl-wrap { position: static !important; margin: 0 !important; padding: 0 !important; width: auto !important; overflow: visible !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-cards,
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsule-teachers .cap-faculty-grid,
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-steps,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-grid,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-learn .cols,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-read .grid,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-trust .row,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kpx-vids,
+  html:root:root:root:root:root:root:root body#fa.cap-page [data-fa-sl] {
+    display: grid !important; grid-template-columns: 1fr !important; grid-auto-flow: row !important;
+    flex-wrap: wrap !important; overflow: visible !important; overflow-x: visible !important;
+    scroll-snap-type: none !important; width: 100% !important; max-width: 100% !important;
+    margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important;
+    gap: 14px !important; scroll-padding: 0 !important;
+  }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail::before,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-steps::before,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-grid::before,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-learn .cols::before,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-read .grid::before { display: none !important; content: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-cards > .kps-card,
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsule-teachers .cap-faculty-grid > .cap-teacher,
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid > .kpz-card,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail > *,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-steps > *,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-grid > *,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-learn .cols > *,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-read .grid > *,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-trust .row > *,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kpx-vids > *,
+  html:root:root:root:root:root:root:root body#fa.cap-page [data-fa-sl] > * {
+    flex: none !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; scroll-snap-align: none !important; transform: none !important;
+  }
+  /* small facts and the 10 classes read better two per row */
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell { padding: 16px 14px !important; min-height: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell .n { font-size: 2.1rem !important; line-height: 1 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell .k { font-size: 1.05rem !important; margin-top: 6px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell .s { font-size: .95rem !important; line-height: 1.35 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile { padding: 0 !important; border-radius: 14px !important; overflow: hidden !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .img { aspect-ratio: 4 / 3 !important; height: auto !important; min-height: 0 !important; max-height: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .body { padding: 12px 12px 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .n { font-size: .8rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .sub { font-size: .82rem !important; line-height: 1.3 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile h5 { font-size: 1.18rem !important; line-height: 1.15 !important; margin: 4px 0 6px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile p { font-size: .95rem !important; line-height: 1.4 !important; margin: 0 !important; }
+
+  /* ---------- hero fits the first screen ---------- */
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero { min-height: 0 !important; align-items: flex-start !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-wrap { padding: 84px 0 28px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-reel { margin: 0 0 14px !important; gap: 6px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-reel .kps-pill { font-size: 12px !important; padding: 6px 10px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kpx-eyebrow { display: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-h1 { font-size: 2.55rem !important; line-height: 1.02 !important; letter-spacing: -.01em !important; margin: 0 0 12px !important; max-width: 100% !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-h1 .gi { font-size: .9em !important; display: block !important; margin-top: 4px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .sub { font-size: 1.08rem !important; line-height: 1.45 !important; margin: 0 0 18px !important; max-width: 100% !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .sub .kps-hero-price { display: block !important; margin-top: 8px !important; color: #F3E3BE !important; font-size: 1.1rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .cta { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .cta .kps-btn { width: 100% !important; min-height: 54px !important; font-size: 1.08rem !important; justify-content: center !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .cta .tp { justify-content: center !important; margin: 4px 0 0 !important; font-size: .95rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .fa-refund-banner { margin: 10px 0 0 !important; text-align: center !important; font-size: .95rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-stats { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px 14px !important; margin: 18px 0 0 !important; padding: 16px !important; border-radius: 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-stats b { font-size: 1.9rem !important; line-height: 1 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-stats span { font-size: .9rem !important; line-height: 1.25 !important; }
+
+  /* ---------- section rhythm and type ---------- */
+  html:root:root:root:root:root:root:root body#fa.cap-page section { padding-top: 48px !important; padding-bottom: 48px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero { padding-top: 0 !important; padding-bottom: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-wrap { padding-left: 18px !important; padding-right: 18px !important; width: 100% !important; max-width: 100% !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .head { margin-bottom: 20px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-h2,
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-faculty-head h2 { font-size: 2.15rem !important; line-height: 1.05 !important; margin: 0 0 10px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-sub { font-size: 1.05rem !important; line-height: 1.45 !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-kicker { margin-bottom: 8px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-h2 br,
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-faculty-head h2 br { display: none !important; }
+
+  /* three capsule cards */
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card { min-height: 0 !important; height: auto !important; aspect-ratio: auto !important; border-radius: 16px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .ph,
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .what { font-size: 1rem !important; line-height: 1.4 !important; }
+
+  /* the capsule stage (video + chapters) and the ten classes */
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-stage { min-height: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-stage .inner { padding: 20px 16px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-stage .eyebrow.kps-pill { background: rgba(0,0,31,.55) !important; color: #F3E3BE !important; border: 1px solid rgba(243,227,190,.4) !important; font-size: .8rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-stage h3 { font-size: 1.75rem !important; line-height: 1.1 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-stage p { font-size: 1rem !important; line-height: 1.45 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-lessons .lhead { margin-bottom: 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-lessons .lhead h3 { font-size: 1.7rem !important; line-height: 1.1 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-lessons .lhead p { font-size: 1rem !important; }
+
+  /* teachers: full width, portrait short enough to see name and role with the face */
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher { display: grid !important; grid-template-columns: 112px 1fr !important; gap: 14px !important; align-items: center !important; padding: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher .cap-portrait { width: 112px !important; aspect-ratio: 3 / 4 !important; height: auto !important; border-radius: 12px !important; overflow: hidden !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher .cap-portrait img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 18% !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy { text-align: left !important; padding: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy h3 { font-size: 1.5rem !important; line-height: 1.05 !important; margin: 0 0 4px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy .cap-role { font-size: .95rem !important; margin: 0 0 6px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy .cap-bio { font-size: .95rem !important; line-height: 1.4 !important; margin: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy .cap-bio br { display: none !important; }
+
+  /* films: one under the other, sound button never over a CTA */
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-sound-btn { top: 10px !important; right: 10px !important; bottom: auto !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-method .sound-toggle,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-final .sound-toggle { top: 10px !important; right: 10px !important; bottom: auto !important; }
+
+  /* ---------- pricing ---------- */
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card { padding: 22px 18px 20px !important; border-radius: 18px !important; overflow: visible !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-badge { position: static !important; display: inline-block !important; margin: 0 0 8px !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; font-size: .85rem !important; font-weight: 700 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #8a6d1f !important; transform: none !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-top { margin-bottom: 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-name { font-size: 1.75rem !important; line-height: 1.05 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-sub { font-size: 1rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-price { align-items: baseline !important; gap: 6px !important; flex-wrap: nowrap !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-amt { font-size: 4.2rem !important; line-height: .9 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-unit { font-size: 1rem !important; line-height: 1.2 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-percap { font-size: 1.05rem !important; margin: 8px 0 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-pay { display: block !important; margin: 12px 0 16px !important; padding: 0 !important; background: none !important; font-size: .98rem !important; line-height: 1.4 !important; white-space: normal !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-pay .kpz-payline { display: block !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-cta { width: 100% !important; min-height: 56px !important; font-size: 1.1rem !important; justify-content: center !important; margin: 0 0 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-feats li { font-size: 1rem !important; line-height: 1.4 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-promo { margin-top: 18px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-pay { display: block !important; text-align: center !important; font-size: .95rem !important; line-height: 1.5 !important; margin-top: 16px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-pay .chip { display: inline !important; background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; font: inherit !important; color: inherit !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-pay .chip + .chip::before { content: ", "; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-pay > span:first-child::after { content: ": "; }
+
+  /* FAQ, trust, final */
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-faq summary { font-size: 1.05rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-final h2 { font-size: 2.1rem !important; }
+
+  /* v6b fixes after first render */
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip { flex-wrap: nowrap !important; white-space: nowrap !important; overflow: hidden !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip > * { flex: 0 0 auto !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-ends { flex: 0 1 auto !important; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .fa-sound-btn { top: auto !important; bottom: 14px !important; right: 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-stage .inner { background: linear-gradient(180deg, rgba(0,0,31,.30) 0%, rgba(0,0,31,.78) 45%, rgba(0,0,31,.92) 100%) !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-stage .inner p { color: #fff !important; text-shadow: 0 1px 12px rgba(0,0,31,.8) !important; }
+  /* ten classes: list rows, image left, all copy kept */
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile { display: grid !important; grid-template-columns: 104px 1fr !important; align-items: stretch !important; min-height: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .img { aspect-ratio: auto !important; height: 100% !important; min-height: 124px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .img img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .body { padding: 12px 14px 12px 12px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile h5 { font-size: 1.15rem !important; margin: 2px 0 4px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile .sub { font-size: .8rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-tile p { font-size: .92rem !important; line-height: 1.35 !important; }
+  /* speakers and learn: tighter cards */
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-steps > *, html:root:root:root:root:root:root:root body#fa.cap-page .kps-learn .col { padding: 18px 16px !important; min-height: 0 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-learn .col .big b { font-size: 2.4rem !important; line-height: 1 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-step .r { font-size: 1.6rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-step h4 { font-size: 1.35rem !important; line-height: 1.1 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-step p, html:root:root:root:root:root:root:root body#fa.cap-page .kps-learn .col p { font-size: 1rem !important; line-height: 1.4 !important; }
+
+  /* v6c: strip is a single flex row; capsule cards keep their image height */
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip { display: flex !important; grid-template-columns: none !important; grid-template-areas: none !important; align-items: center !important; height: 40px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-msg { display: inline !important; flex: 0 0 auto !important; width: auto !important; white-space: nowrap !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-ends { display: inline-flex !important; margin-left: auto !important; align-items: center !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-ends span.lbl { display: inline !important; margin-right: 4px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .fa-strip-x { top: 0 !important; bottom: auto !important; height: 40px !important; width: 36px !important; display: grid !important; place-items: center !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card { min-height: 440px !important; justify-content: flex-end !important; padding: 20px 18px 18px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .eyebrow { top: 16px !important; left: 16px !important; right: auto !important; font-size: 12px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .title { font-size: 2.3rem !important; line-height: 1 !important; margin: 0 0 8px !important; display: block !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .what { font-size: 1.1rem !important; margin: 0 0 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .meta { gap: 22px !important; padding: 12px 0 14px !important; margin-bottom: 14px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .meta b { font-size: 1.5rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .meta small { font-size: .9rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .action { width: 100% !important; justify-content: center !important; min-height: 50px !important; font-size: 1.05rem !important; }
+
+  /* v6d: capsule card eyebrow in flow at the top; meta on one row; faculty heading spacing */
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card { min-height: 470px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .eyebrow { position: static !important; order: -1 !important; margin: 0 auto auto 0 !important; align-self: flex-start !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .meta { display: grid !important; grid-template-columns: repeat(3, auto) !important; justify-content: start !important; gap: 0 22px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .meta small { white-space: nowrap !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-faculty-head h2 > span,
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-h2 > .gi { display: block !important; }
+}
+
+/* all widths: payment logos read as text, never as pills */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-pay .chip { background: none; border: 0; padding: 0; border-radius: 0; box-shadow: none; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-pay .kpz-payline { display: block; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-pay { opacity: .88 !important; }
+/* 2026-11-02 hero text: white statements + light-blue second voice, no gold text (all widths). Approved by Omri. */
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-h1 { color: #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-h1 .gi { color: #6FC4FF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kpx-eyebrow { color: #6FC4FF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .sub b,
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .sub .kps-hero-price { color: #fff !important; }
+/* 2026-11-02 hero copy fixes (Omri): plain larger eyebrow, lead sentence, refund inline with the CTA row */
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kpx-eyebrow { font-weight: 400 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 1.25rem !important; color: #fff !important; opacity: .92; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .sub .kps-hero-lead { display: block; color: #fff; font-weight: 500; margin-bottom: .5em; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .cta .fa-refund-banner { margin: 0 0 0 1.1rem !important; display: inline-flex !important; align-items: center !important; font-size: 1rem !important; color: #fff !important; white-space: nowrap; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .cta .fa-refund-banner::before { content: "·"; margin-right: .7rem; opacity: .6; }
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kpx-eyebrow { display: block !important; font-size: 1.05rem !important; margin: 0 0 8px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .cta .fa-refund-banner { margin: 2px 0 0 !important; justify-content: center !important; font-size: .95rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .cta .fa-refund-banner::before { content: none; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .kps-h1 { font-size: 2.3rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .kps-hero .sub { font-size: 1.02rem !important; }
+}
+
+/* ==== 2026-11-02 restructure (Omri 18:10) — all widths ==== */
+/* capsule cards: readable text over imagery */
+html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,31,.10) 0%, rgba(0,0,31,.28) 35%, rgba(0,0,31,.82) 68%, rgba(0,0,31,.96) 100%); pointer-events: none; }
+html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .title { color: #fff !important; text-shadow: 0 2px 18px rgba(0,0,31,.75); }
+html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .what { color: #fff !important; opacity: .96; text-shadow: 0 1px 12px rgba(0,0,31,.8); }
+html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .meta b { color: #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .meta small { color: #BFE4FF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #capsules .kps-card .eyebrow { color: #fff !important; background: rgba(0,0,31,.55) !important; border: 1px solid rgba(255,255,255,.28) !important; }
+/* how it works: six coloured squares */
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell { border: 0 !important; border-radius: 18px !important; box-shadow: 0 10px 30px rgba(0,0,31,.08); }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail { gap: 14px !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(1) { background: #0B1340 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(2) { background: #6FC4FF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(3) { background: #F3E6C4 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(4) { background: #1D2A5A !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(5) { background: #D8ECFF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(6) { background: #2E8BE6 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(1) *, html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(4) *, html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(6) * { color: #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(2) *, html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(3) *, html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell:nth-child(5) * { color: #0B0C31 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell::before, html:root:root:root:root:root:root:root body#fa.cap-page .kps-rail .cell::after { display: none !important; }
+/* films section: warm ivory so the page alternates */
+html:root:root:root:root:root:root:root body#fa.cap-page .kpx-watch { background: #F6F1E7 !important; color: #0B0C31 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kpx-watch .kps-h2, html:root:root:root:root:root:root:root body#fa.cap-page .kpx-watch figcaption, html:root:root:root:root:root:root:root body#fa.cap-page .kpx-watch figcaption * { color: #0B0C31 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kpx-watch .kps-h2 .gi { color: #8a6d1f !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page .kpx-watch .kps-sub, html:root:root:root:root:root:root:root body#fa.cap-page .kpx-watch figcaption span { color: #4a4860 !important; }
+/* teachers: compact */
+@media (min-width: 768px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-faculty { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-faculty-head h2 { font-size: clamp(2rem, 3vw, 2.6rem) !important; margin-bottom: 1.6rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-faculty-grid { max-width: 980px !important; margin: 0 auto !important; gap: 28px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher .cap-portrait { aspect-ratio: 4 / 5 !important; max-height: 300px !important; width: auto !important; max-width: 240px !important; margin: 0 auto 14px !important; border-radius: 14px !important; overflow: hidden !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher .cap-portrait img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 15% !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy { text-align: center !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy h3 { font-size: 1.5rem !important; margin-bottom: 2px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy .cap-role { font-size: .95rem !important; margin-bottom: 6px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy .cap-bio { font-size: .98rem !important; line-height: 1.45 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page .cap-teacher-copy .cap-bio br { display: none !important; }
+}
+
+/* ==== 2026-11-02 Pricing cards: premium 3D (Omri 19:30) ==== */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card { position: relative; isolation: isolate; overflow: hidden !important; border-radius: 22px !important; background: linear-gradient(160deg, #142057 0%, #0B1340 48%, #060B2A 100%) !important; border: 1px solid rgba(255,255,255,.10) !important; box-shadow: 0 32px 70px -28px rgba(0,0,31,.75), 0 12px 28px -14px rgba(0,0,31,.45), inset 0 1px 0 rgba(255,255,255,.10) !important; color: #fff !important; transition: transform .35s ease, box-shadow .35s ease; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card::before { content: ""; position: absolute; inset: -40% auto auto -20%; width: 90%; height: 70%; background: radial-gradient(closest-side, rgba(111,196,255,.22), rgba(111,196,255,0)); z-index: -1; pointer-events: none; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events: none; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { background: linear-gradient(165deg, #1B2A6B 0%, #0E1750 45%, #080D33 100%) !important; border: 1px solid rgba(232,211,166,.70) !important; box-shadow: 0 0 0 1px rgba(232,211,166,.22), 0 44px 90px -30px rgba(0,0,31,.85), 0 0 60px -10px rgba(232,211,166,.22), inset 0 1px 0 rgba(255,255,255,.14) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all::before { background: radial-gradient(closest-side, rgba(232,211,166,.26), rgba(232,211,166,0)); }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid { align-items: center !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { transform: translateY(-10px) scale(1.035); z-index: 2; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card:hover { transform: translateY(-6px); box-shadow: 0 40px 80px -28px rgba(0,0,31,.8), 0 14px 30px -14px rgba(0,0,31,.5), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all:hover { transform: translateY(-16px) scale(1.035); }
+}
+/* type and colour inside every card */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-name { color: #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-sub { color: #BFE4FF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cur { color: #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-unit { color: #BFE4FF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-strike { color: rgba(255,255,255,.45) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-percap { color: #E8D3A6 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-pay { color: rgba(255,255,255,.82) !important; opacity: 1 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-pay b { color: #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-inc { color: #E8D3A6 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li { color: rgba(255,255,255,.9) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li b { color: #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li::before, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li i, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li svg { color: #E8D3A6 !important; background: rgba(232,211,166,.14) !important; border-color: rgba(232,211,166,.4) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-foot { color: rgba(255,255,255,.8) !important; border-color: rgba(255,255,255,.12) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-badge { color: #E8D3A6 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card hr, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-rule { border-color: rgba(255,255,255,.12) !important; background: rgba(255,255,255,.12) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta { background: linear-gradient(180deg, #5EB6FF 0%, #2E8BE6 100%) !important; color: #06243F !important; border: 0 !important; box-shadow: 0 12px 26px -10px rgba(46,139,230,.7), inset 0 1px 0 rgba(255,255,255,.35) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta { background: linear-gradient(180deg, #F0DFB6 0%, #D9BC85 100%) !important; color: #0B0C31 !important; box-shadow: 0 14px 30px -10px rgba(217,188,133,.65), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers { background: radial-gradient(120% 90% at 50% 0%, #1A2766 0%, #0D154A 45%, #060A28 100%) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-reg { color: #E8D3A6 !important; }
+
+/* ==== 2026-11-02 Pricing cards on the French Atelier palette (Omri 20:25): paper white / brand gold / brand light blue ==== */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers { background: linear-gradient(180deg, #000034 0%, #00001F 100%) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card::before { display: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card::after { height: 1px !important; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.8), rgba(255,255,255,0)) !important; }
+
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one { background: linear-gradient(170deg, #FFFFFF 0%, #FAF7F1 100%) !important; color: #1A1E33 !important; border: 1px solid rgba(26,30,51,.12) !important; box-shadow: 0 36px 80px -36px rgba(8,14,43,.75), 0 18px 44px -24px rgba(8,14,43,.42), inset 0 1px 0 #fff !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one * { color: #1A1E33 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-sub, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-unit, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-foot { color: rgba(26,30,51,.72) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-name, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cur, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-pay b, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li b { color: #1A1E33 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-strike { color: rgba(26,30,51,.42) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-reg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-percap, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-badge { color: #0A6BD6 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li::before, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li i, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li svg { color: #1A1E33 !important; background: rgba(10,107,214,.10) !important; border-color: rgba(10,107,214,.40) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one hr, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-rule { background: rgba(26,30,51,.14) !important; border-color: rgba(26,30,51,.14) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-foot { border-color: rgba(26,30,51,.14) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta * { background: linear-gradient(180deg, #000049 0%, #000034 60%, #00001F 100%) !important; color: #F3EEE3 !important; border: 0 !important; box-shadow: 0 18px 44px -24px rgba(8,14,43,.6), inset 0 1px 0 rgba(255,255,255,.14) !important; }
+
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { background: linear-gradient(165deg, #E8C77A 0%, #D8BC85 48%, #C8A96B 100%) !important; color: #1A1410 !important; border: 1px solid rgba(255,246,222,.85) !important; box-shadow: 0 0 0 1px rgba(184,146,79,.45), 0 36px 80px -36px rgba(8,14,43,.9), 0 24px 60px -20px rgba(184,146,79,.45), inset 0 1px 0 rgba(255,255,255,.65) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all * { color: #1A1410 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-sub, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-unit, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-foot { color: rgba(26,20,16,.76) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-name, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cur, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-pay b, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li b { color: #1A1410 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-strike { color: rgba(26,20,16,.45) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-reg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-percap, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { color: #5B3A0E !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li::before, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li i, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li svg { color: #1A1410 !important; background: rgba(26,20,16,.08) !important; border-color: rgba(26,20,16,.35) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all hr, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-rule { background: rgba(26,20,16,.16) !important; border-color: rgba(26,20,16,.16) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-foot { border-color: rgba(26,20,16,.16) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta * { background: linear-gradient(180deg, #000049 0%, #000034 60%, #00001F 100%) !important; color: #F3EEE3 !important; border: 0 !important; box-shadow: 0 18px 44px -24px rgba(8,14,43,.6), inset 0 1px 0 rgba(255,255,255,.14) !important; }
+
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two { background: linear-gradient(165deg, #6FC4FF 0%, #5EB6FF 45%, #2FA4FF 100%) !important; color: #0F2447 !important; border: 1px solid rgba(230,245,255,.85) !important; box-shadow: 0 36px 80px -36px rgba(8,14,43,.9), 0 24px 60px -20px rgba(47,164,255,.45), inset 0 1px 0 rgba(255,255,255,.6) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two * { color: #0F2447 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-sub, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-unit, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-foot { color: rgba(15,36,71,.78) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-name, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cur, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-pay b, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li b { color: #0F2447 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-strike { color: rgba(15,36,71,.45) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-reg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-percap, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-badge { color: #0F2447 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li::before, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li i, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li svg { color: #0F2447 !important; background: rgba(15,36,71,.10) !important; border-color: rgba(15,36,71,.35) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two hr, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-rule { background: rgba(15,36,71,.16) !important; border-color: rgba(15,36,71,.16) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-foot { border-color: rgba(15,36,71,.16) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta * { background: linear-gradient(180deg, #000049 0%, #000034 60%, #00001F 100%) !important; color: #F3EEE3 !important; border: 0 !important; box-shadow: 0 18px 44px -24px rgba(8,14,43,.6), inset 0 1px 0 rgba(255,255,255,.14) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { color: #5B3A0E !important; }
+@media (min-width: 900px) { html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card:hover { box-shadow: 0 44px 90px -36px rgba(8,14,43,.9), 0 18px 44px -24px rgba(8,14,43,.5), inset 0 1px 0 rgba(255,255,255,.6) !important; } }
+/* 2026-11-02 20:40 (Omri): gold card = the site's gold button recipe, with sheen; Best value larger; blue card calmer */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { background: linear-gradient(170deg, #F2DDA8 0%, #E6CC92 22%, #D4B373 50%, #C8A96B 72%, #B4934F 100%) !important; border: 1px solid rgba(255,244,214,.9) !important; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(169,141,82,.6), 0 24px 56px -18px rgba(200,169,107,.85), 0 0 90px -10px rgba(200,169,107,.7), 0 36px 80px -36px rgba(8,14,43,.9) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all::before { display: block !important; content: ""; position: absolute; inset: 0 !important; width: 100% !important; height: 100% !important; z-index: -1; pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,.22) 42%, rgba(255,255,255,.38) 50%, rgba(255,255,255,.22) 58%, rgba(255,255,255,0) 72%, rgba(255,255,255,0) 100%); }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all::after { height: 2px !important; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,1), rgba(255,255,255,0)) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { font-size: 1.05rem !important; letter-spacing: .14em !important; font-weight: 800 !important; color: #5B3A0E !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two { background: linear-gradient(170deg, #8FD0FF 0%, #6FC4FF 50%, #4FB2FF 100%) !important; border: 1px solid rgba(230,245,255,.7) !important; box-shadow: 0 36px 80px -36px rgba(8,14,43,.8), 0 10px 30px -18px rgba(47,164,255,.3), inset 0 1px 0 rgba(255,255,255,.45) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two::after { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.5), rgba(255,255,255,0)) !important; }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all:hover { filter: brightness(1.04); box-shadow: 0 1px 0 rgba(255,255,255,.75) inset, 0 0 0 1px rgba(169,141,82,.7), 0 30px 64px -18px rgba(200,169,107,.95), 0 0 110px -8px rgba(200,169,107,.8), 0 44px 90px -36px rgba(8,14,43,.95) !important; }
+}
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { font-size: .95rem !important; }
+}
+
+/* ==== 2026-11-02 20:55 (Omri): featured card dominant, Best value bar, larger bullets everywhere ==== */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { padding-top: 78px !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important; height: 52px !important; margin: 0 !important; padding: 0 1rem !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: .6rem !important; border-radius: 0 !important; background: linear-gradient(180deg, #000049 0%, #000034 70%, #00001F 100%) !important; color: #E6CC92 !important; font-size: 1.1rem !important; font-weight: 800 !important; letter-spacing: .06em !important; text-transform: none !important; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 8px 20px -10px rgba(0,0,31,.6) !important; z-index: 2 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge::before { content: "\2605" !important; font-size: 1em !important; margin: 0 !important; color: #E6CC92 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge::after { content: "· Save 36%"; font-weight: 600; color: #F3EEE3; letter-spacing: .02em; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt { font-size: 5.6rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-name { font-size: 2.2rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta { min-height: 62px !important; font-size: 1.2rem !important; }
+/* bullets: larger on every card */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats { gap: 14px !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li { font-size: 1.1rem !important; line-height: 1.45 !important; gap: 12px !important; align-items: flex-start !important; margin: 0 0 12px !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li svg { flex: 0 0 26px !important; width: 26px !important; height: 26px !important; padding: 4px !important; border-radius: 50% !important; margin-top: 1px !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li { font-size: 1.16rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li svg { background: #000034 !important; color: #E6CC92 !important; border-color: #000034 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-inc { font-size: 1.05rem !important; letter-spacing: .04em !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-pay { font-size: 1.08rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-reg { font-size: 1.1rem !important; }
+@media (min-width: 900px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid { align-items: center !important; gap: 28px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { transform: translateY(-18px) scale(1.08) !important; z-index: 3 !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all:hover { transform: translateY(-24px) scale(1.08) !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two { transform: scale(.97) !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one:hover, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two:hover { transform: translateY(-6px) scale(.97) !important; }
+}
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { padding-top: 70px !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { height: 48px !important; font-size: 1.02rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt { font-size: 4.8rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li { font-size: 1.05rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li { font-size: 1.08rem !important; }
+}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li svg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li svg * { color: #E6CC92 !important; stroke: #E6CC92 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li svg { padding: 5px !important; }
+
+/* ==== 2026-11-02 21:10 (Omri): brand ink and brand serif on the pricing cards ==== */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card * { color: #000034 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-sub, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-unit, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li span, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-foot { color: rgba(0,0,52,.74) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-name, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cur, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-pay b, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li b, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-inc { color: #000034 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-strike { color: rgba(0,0,52,.42) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-reg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-off { color: #0A6BD6 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-percap { color: #5B3A0E !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-off { color: #000034 !important; }
+/* serif titles and prices, like every heading on the site */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-name { font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 600 !important; font-size: 2.4rem !important; line-height: 1 !important; letter-spacing: -.005em !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-name { font-size: 2.8rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt { font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 600 !important; letter-spacing: -.02em !important; line-height: .9 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cur { font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 500 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt { font-size: 4.8rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt { font-size: 6.2rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-inc { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 1.35rem !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+/* buttons and the Best value bar keep their own colours */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta * { color: #F3EEE3 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge::before { color: #E6CC92 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge::after { color: #F3EEE3 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li svg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li svg * { color: #E6CC92 !important; stroke: #E6CC92 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li svg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li svg { background: #000034 !important; border-color: #000034 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li svg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-feats li svg *, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li svg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li svg * { color: #F3EEE3 !important; stroke: #F3EEE3 !important; }
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-name { font-size: 2.2rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-name { font-size: 2.5rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt { font-size: 4.4rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt { font-size: 5.4rem !important; }
+}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cur { font-variant-numeric: lining-nums !important; font-feature-settings: "lnum" 1, "onum" 0 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cur { font-size: 2rem !important; align-self: flex-start !important; margin-top: .35em !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-price { align-items: flex-start !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-unit { align-self: flex-end !important; margin-bottom: .45em !important; }
+
+/* ==== 2026-11-02 21:25 — Pricing cards rebuilt on the site's own plan-card system (pricing.html). Final. ==== */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers { background: #FAF7F1 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-h2, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-h2 * { color: #00001F !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-h2 .gi { color: #A98D52 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-sub { color: #1A1E33 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-sub b { color: #00001F !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid { align-items: stretch !important; gap: 24px !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { background: #FFFFFF !important; border: 1px solid rgba(200,169,107,.22) !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; padding: 2.6rem 2.2rem !important; color: #1A1E33 !important; overflow: visible !important; filter: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card:hover, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all:hover { transform: none !important; box-shadow: 0 8px 40px rgba(8,14,43,.1) !important; filter: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card::before, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card::after, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all::before, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all::after { display: none !important; content: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { background: #00001F !important; border-color: #A98D52 !important; color: #F3EEE3 !important; padding-top: 3.2rem !important; }
+/* text, light cards */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card * { color: #1A1E33 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-name { font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 400 !important; font-size: 1.9rem !important; line-height: 1.1 !important; letter-spacing: 0 !important; color: #00001F !important; margin: 0 0 .3rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-sub { font-family: 'Inter', sans-serif !important; font-size: .78rem !important; letter-spacing: .08em !important; color: #A98D52 !important; font-weight: 600 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-top { border: 0 !important; padding-bottom: 0 !important; margin-bottom: 1.2rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-price { align-items: baseline !important; gap: .35rem !important; margin: 0 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cur { font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 400 !important; color: #A98D52 !important; letter-spacing: 0 !important; font-variant-numeric: lining-nums !important; font-feature-settings: "lnum" 1 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt { font-size: clamp(2.6rem, 3.2vw, 3.4rem) !important; line-height: 1 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt { font-size: clamp(2.6rem, 3.2vw, 3.4rem) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cur { font-size: 1.6rem !important; align-self: baseline !important; margin: 0 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-unit { font-family: 'Inter', sans-serif !important; font-size: .74rem !important; letter-spacing: .1em !important; color: rgba(26,30,51,.6) !important; align-self: baseline !important; margin: 0 0 0 .2rem !important; line-height: 1.2 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-strike { font-size: .85rem !important; color: rgba(26,30,51,.42) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-reg, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-percap { font-family: 'Inter', sans-serif !important; font-size: .85rem !important; font-weight: 700 !important; color: #A98D52 !important; letter-spacing: 0 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-pay { font-family: 'Inter', sans-serif !important; font-size: .85rem !important; font-weight: 600 !important; color: #A98D52 !important; margin: .6rem 0 1.4rem !important; line-height: 1.5 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-pay b { color: #A98D52 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-inc { font-family: 'Inter', sans-serif !important; font-size: .7rem !important; letter-spacing: .18em !important; text-transform: uppercase !important; font-weight: 500 !important; color: rgba(26,30,51,.55) !important; margin: 1.4rem 0 .8rem !important; padding-top: 1.4rem !important; border-top: 1px solid rgba(200,169,107,.22) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats { gap: 0 !important; margin: 0 0 1.6rem !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li { font-family: 'Inter', sans-serif !important; font-size: .95rem !important; line-height: 1.45 !important; padding: .5rem 0 !important; margin: 0 !important; gap: .6rem !important; border-bottom: 1px solid rgba(200,169,107,.22) !important; color: #1A1E33 !important; align-items: flex-start !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li span { color: #1A1E33 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li b { color: #00001F !important; font-weight: 600 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li svg { display: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li::before { content: "\25CF" !important; display: inline-block !important; font-size: .45rem !important; color: #A98D52 !important; background: none !important; border: 0 !important; width: auto !important; height: auto !important; margin: .55rem 0 0 !important; padding: 0 !important; flex: 0 0 auto !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-foot { font-size: .85rem !important; color: rgba(26,30,51,.7) !important; border: 0 !important; padding: 0 !important; margin-top: auto !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card hr, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-rule { display: none !important; }
+/* buttons: outline on white, gold on featured (as pricing.html) */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta * { background: linear-gradient(176deg, rgba(255,255,255,.9), #FAF7F1) !important; color: #A98D52 !important; border: 1px solid #A98D52 !important; border-radius: 0 !important; box-shadow: none !important; font-family: 'Inter', sans-serif !important; font-weight: 600 !important; font-size: .95rem !important; letter-spacing: .04em !important; min-height: 50px !important; margin: 0 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta * { border: 0 !important; background: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta:hover { background: #FAF7F1 !important; box-shadow: 0 6px 20px rgba(169,141,82,.2) !important; }
+/* featured (navy) */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all *, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li span { color: #F3EEE3 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-name, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li b { color: #FFFFFF !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-sub, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cur, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-percap, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-pay b, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li::before { color: #D8BC85 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-unit, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-foot { color: rgba(243,238,227,.62) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-strike { color: rgba(243,238,227,.4) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-inc { border-top-color: rgba(200,165,96,.18) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li { border-bottom-color: rgba(200,165,96,.18) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta * { background: linear-gradient(176deg, #D8BC85 0%, #C8A96B 100%) !important; color: #00001F !important; border: 0 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta * { background: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta:hover { box-shadow: 0 8px 24px rgba(216,188,133,.35) !important; }
+/* Best value tab exactly as pricing.html */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { position: absolute !important; top: -1px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; height: auto !important; width: auto !important; margin: 0 !important; padding: .5rem 1.4rem !important; display: inline-block !important; background: #A98D52 !important; color: #00001F !important; font-family: 'Inter', sans-serif !important; font-size: .66rem !important; font-weight: 700 !important; letter-spacing: .2em !important; text-transform: uppercase !important; border-radius: 0 !important; box-shadow: none !important; line-height: 1.2 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge::before, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge::after { content: none !important; display: none !important; }
+/* promo box and payment line on paper */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-promo { background: #fff !important; border: 1px solid rgba(200,169,107,.22) !important; border-radius: 0 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-promo, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-promo * { color: #1A1E33 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-promo .kpz-code, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-promo .kpz-num { color: #00001F !important; border-color: #A98D52 !important; background: #FAF7F1 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kps-pay * { color: rgba(26,30,51,.7) !important; }
+@media (max-width: 767px) {
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { padding: 2.2rem 1.4rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { padding-top: 3rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-name { font-size: 1.8rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt { font-size: 2.8rem !important; }
+  html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li { font-size: .98rem !important; }
+}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta { background: linear-gradient(176deg, rgba(255,255,255,.9), #FAF7F1) !important; color: #A98D52 !important; border: 1px solid #A98D52 !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta *, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta * { background: none !important; color: #A98D52 !important; border: 0 !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta * { background: none !important; color: #00001F !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta:hover, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta:hover { background: #FAF7F1 !important; box-shadow: 0 6px 20px rgba(169,141,82,.2) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li::before { display: none !important; content: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-feats li { padding-left: 0 !important; }
+
+/* ==== 2026-11-02 21:45 — brand card system + Omri's three fills: white / gold / light blue, solid navy buttons ==== */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one { background: #FFFFFF !important; border-color: rgba(200,169,107,.35) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all { background: linear-gradient(176deg, #E6CC92 0%, #D8BC85 45%, #C8A96B 100%) !important; border-color: #A98D52 !important; color: #00001F !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two { background: linear-gradient(176deg, #8FD0FF 0%, #6FC4FF 45%, #5EB6FF 100%) !important; border-color: rgba(47,164,255,.55) !important; color: #00001F !important; }
+/* ink on the gold and blue cards: navy, same as the rest of the site */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all *, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two * { color: #00001F !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-name, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-name, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li b, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li b { color: #00001F !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cur, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-amt, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cur { color: #00001F !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-sub, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-percap, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-pay b { color: #5B3A0E !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-sub, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-save, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-off, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-pay, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-pay b { color: #0F2447 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li span, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li span { color: #1A1E33 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-unit, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-strike, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-unit, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-refund, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-strike { color: rgba(0,0,31,.6) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-feats li { border-color: rgba(0,0,31,.18) !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-inc, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-feats li { border-color: rgba(0,0,31,.16) !important; }
+/* Best value tab: navy on the gold card, gold type */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-badge { background: #00001F !important; color: #E6CC92 !important; padding: .55rem 1.6rem !important; font-size: .7rem !important; }
+/* solid navy buttons on all three, as the site's primary */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta { background: #00001F !important; color: #F3EEE3 !important; border: 1px solid #00001F !important; min-height: 54px !important; font-size: 1rem !important; font-weight: 600 !important; letter-spacing: .04em !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta *, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta *, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta *, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta * { background: none !important; color: #F3EEE3 !important; }
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card .kpz-cta:hover, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-one .kpz-cta:hover, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-two .kpz-cta:hover, html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-card.kpz-all .kpz-cta:hover { background: #000034 !important; box-shadow: 0 10px 28px -10px rgba(0,0,31,.5) !important; transform: translateY(-2px); }
+
+
+/* ===== 2026-11-03 00:20 - Approved pricing cards: brand plan-card typography, white / navy / light blue, sentence case, compact CTAs (Omri: "fix that and go live") ===== */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers {background:#FAF7F1!important}
+
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one{background:#FFFFFF!important;border:1px solid rgba(200,169,107,.45)!important;border-radius:0!important;padding:2.8rem 2rem 2.4rem!important;box-shadow:0 18px 44px -28px rgba(11,19,64,.35)!important;transform:none!important;background-image:#FFFFFF!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one *{letter-spacing:normal;text-transform:none}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:2.7rem!important;line-height:1.08!important;font-weight:400!important;color:#000034!important;margin-bottom:.35rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-sub{font-family:Inter,sans-serif!important;font-size:1.2rem!important;font-weight:600!important;color:#A98D52!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 1.4rem!important;opacity:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-cur,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-amt{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:400!important;color:#A98D52!important;font-variant-numeric:lining-nums!important;line-height:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-amt{font-size:4.4rem!important} html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-cur{font-size:2.4rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-unit{font-family:Inter,sans-serif!important;font-size:1rem!important;letter-spacing:.02em!important;text-transform:none!important;color:#1A1E33!important;opacity:.7!important;line-height:1.3!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-percap{opacity:1!important;font-family:Inter,sans-serif!important;font-size:1.2rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-percap s,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-reg2{font-family:Inter,sans-serif!important;font-size:1.2rem!important;color:#1A1E33!important;opacity:.55!important;font-weight:400!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-off{font-family:Inter,sans-serif!important;font-size:1.2rem!important;font-weight:600!important;color:#A98D52!important;opacity:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-pay,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-pay *{font-family:Inter,sans-serif!important;font-size:1.25rem!important;font-weight:600!important;color:#A98D52!important;line-height:1.5!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-pay{margin:.5rem 0 1.6rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-inc{font-family:Inter,sans-serif!important;font-size:.95rem!important;letter-spacing:.12em!important;text-transform:none!important;color:#1A1E33!important;opacity:.65!important;border:0!important;border-top:1px solid rgba(200,169,107,.22)!important;padding-top:1.5rem!important;margin:1.6rem 0 .6rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-feats li,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-feats li span{font-family:Inter,sans-serif!important;font-size:1.3rem!important;line-height:1.4!important;color:#1A1E33!important;font-weight:400!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-feats li b,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-feats li strong{font-weight:600!important;color:#1A1E33!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-feats li{padding:.6rem 0!important;border-bottom:1px solid rgba(200,169,107,.22)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-feats li svg{color:#A98D52!important;stroke:#A98D52!important;width:20px!important;height:20px!important;flex:0 0 20px!important;margin-top:.35rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-cta{font-family:Inter,sans-serif!important;font-size:1rem!important;font-weight:600!important;letter-spacing:.02em!important;text-transform:none!important;border-radius:6px!important;min-height:52px!important;padding:0 1.4rem!important;margin-top:1.4rem!important;transition:none!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-cta *{line-height:1!important;display:inline!important;padding:0!important;margin:0!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-cta *{color:inherit!important;background:none!important;letter-spacing:inherit!important;text-transform:inherit!important;font-size:inherit!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-cta{background:#00001F!important;color:#F3EEE3!important;border:1px solid #00001F!important;box-shadow:0 10px 24px -14px rgba(0,0,31,.5)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-per,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-num{font-family:Inter,sans-serif!important;font-size:1.15rem!important;color:#1A1E33!important;opacity:.7!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-one .kpz-badge{background:#A98D52!important;color:#00001F!important;font-family:Inter,sans-serif!important;font-size:.95rem!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:none!important;padding:.5rem 1.4rem!important;border-radius:0!important;top:-1px!important}
+
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two{background:linear-gradient(180deg,#CFE9FF 0%,#B4DEFF 100%)!important;border:1px solid rgba(47,164,255,.6)!important;border-radius:0!important;padding:2.8rem 2rem 2.4rem!important;box-shadow:0 18px 44px -28px rgba(11,19,64,.35)!important;transform:none!important;background-image:linear-gradient(180deg,#CFE9FF 0%,#B4DEFF 100%)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two *{letter-spacing:normal;text-transform:none}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:2.7rem!important;line-height:1.08!important;font-weight:400!important;color:#000034!important;margin-bottom:.35rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-sub{font-family:Inter,sans-serif!important;font-size:1.2rem!important;font-weight:600!important;color:#0A4F9E!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 1.4rem!important;opacity:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-cur,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-amt{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:400!important;color:#0A4F9E!important;font-variant-numeric:lining-nums!important;line-height:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-amt{font-size:4.4rem!important} html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-cur{font-size:2.4rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-unit{font-family:Inter,sans-serif!important;font-size:1rem!important;letter-spacing:.02em!important;text-transform:none!important;color:#0F2447!important;opacity:.7!important;line-height:1.3!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-percap{opacity:1!important;font-family:Inter,sans-serif!important;font-size:1.2rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-percap s,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-reg2{font-family:Inter,sans-serif!important;font-size:1.2rem!important;color:#0F2447!important;opacity:.55!important;font-weight:400!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-off{font-family:Inter,sans-serif!important;font-size:1.2rem!important;font-weight:600!important;color:#0A4F9E!important;opacity:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-pay,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-pay *{font-family:Inter,sans-serif!important;font-size:1.25rem!important;font-weight:600!important;color:#0A4F9E!important;line-height:1.5!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-pay{margin:.5rem 0 1.6rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-inc{font-family:Inter,sans-serif!important;font-size:.95rem!important;letter-spacing:.12em!important;text-transform:none!important;color:#0F2447!important;opacity:.65!important;border:0!important;border-top:1px solid rgba(10,79,158,.22)!important;padding-top:1.5rem!important;margin:1.6rem 0 .6rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-feats li,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-feats li span{font-family:Inter,sans-serif!important;font-size:1.3rem!important;line-height:1.4!important;color:#0F2447!important;font-weight:400!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-feats li b,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-feats li strong{font-weight:600!important;color:#0F2447!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-feats li{padding:.6rem 0!important;border-bottom:1px solid rgba(10,79,158,.22)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-feats li svg{color:#0A4F9E!important;stroke:#0A4F9E!important;width:20px!important;height:20px!important;flex:0 0 20px!important;margin-top:.35rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-cta{font-family:Inter,sans-serif!important;font-size:1rem!important;font-weight:600!important;letter-spacing:.02em!important;text-transform:none!important;border-radius:6px!important;min-height:52px!important;padding:0 1.4rem!important;margin-top:1.4rem!important;transition:none!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-cta *{line-height:1!important;display:inline!important;padding:0!important;margin:0!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-cta *{color:inherit!important;background:none!important;letter-spacing:inherit!important;text-transform:inherit!important;font-size:inherit!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-cta{background:#00001F!important;color:#F3EEE3!important;border:1px solid #00001F!important;box-shadow:0 10px 24px -14px rgba(0,0,31,.5)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-per,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-num{font-family:Inter,sans-serif!important;font-size:1.15rem!important;color:#0F2447!important;opacity:.7!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-two .kpz-badge{background:#A98D52!important;color:#00001F!important;font-family:Inter,sans-serif!important;font-size:.95rem!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:none!important;padding:.5rem 1.4rem!important;border-radius:0!important;top:-1px!important}
+
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all{background:#00001F!important;border:1px solid #A98D52!important;border-radius:0!important;padding:2.8rem 2rem 2.4rem!important;box-shadow:0 18px 44px -28px rgba(11,19,64,.35)!important;transform:none!important;background-image:#00001F!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all *{letter-spacing:normal;text-transform:none}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:2.7rem!important;line-height:1.08!important;font-weight:400!important;color:#F3EEE3!important;margin-bottom:.35rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-sub{font-family:Inter,sans-serif!important;font-size:1.2rem!important;font-weight:600!important;color:#D8BC85!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 1.4rem!important;opacity:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-cur,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-amt{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:400!important;color:#D8BC85!important;font-variant-numeric:lining-nums!important;line-height:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-amt{font-size:4.4rem!important} html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-cur{font-size:2.4rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-unit{font-family:Inter,sans-serif!important;font-size:1rem!important;letter-spacing:.02em!important;text-transform:none!important;color:#F3EEE3!important;opacity:.7!important;line-height:1.3!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-percap{opacity:1!important;font-family:Inter,sans-serif!important;font-size:1.2rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-percap s,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-reg2{font-family:Inter,sans-serif!important;font-size:1.2rem!important;color:#F3EEE3!important;opacity:.55!important;font-weight:400!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-off{font-family:Inter,sans-serif!important;font-size:1.2rem!important;font-weight:600!important;color:#D8BC85!important;opacity:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-pay,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-pay *{font-family:Inter,sans-serif!important;font-size:1.25rem!important;font-weight:600!important;color:#D8BC85!important;line-height:1.5!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-pay{margin:.5rem 0 1.6rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-inc{font-family:Inter,sans-serif!important;font-size:.95rem!important;letter-spacing:.12em!important;text-transform:none!important;color:#F3EEE3!important;opacity:.65!important;border:0!important;border-top:1px solid rgba(200,165,96,.22)!important;padding-top:1.5rem!important;margin:1.6rem 0 .6rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-feats li,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-feats li span{font-family:Inter,sans-serif!important;font-size:1.3rem!important;line-height:1.4!important;color:#F3EEE3!important;font-weight:400!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-feats li b,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-feats li strong{font-weight:600!important;color:#F3EEE3!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-feats li{padding:.6rem 0!important;border-bottom:1px solid rgba(200,165,96,.22)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-feats li svg{color:#D8BC85!important;stroke:#D8BC85!important;width:20px!important;height:20px!important;flex:0 0 20px!important;margin-top:.35rem!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-cta{font-family:Inter,sans-serif!important;font-size:1rem!important;font-weight:600!important;letter-spacing:.02em!important;text-transform:none!important;border-radius:6px!important;min-height:52px!important;padding:0 1.4rem!important;margin-top:1.4rem!important;transition:none!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-cta *{line-height:1!important;display:inline!important;padding:0!important;margin:0!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-cta *{color:inherit!important;background:none!important;letter-spacing:inherit!important;text-transform:inherit!important;font-size:inherit!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-cta{background:linear-gradient(180deg,#E6CC92 0%,#C8A96B 55%,#B4934F 100%)!important;color:#00001F!important;border:1px solid #A98D52!important;box-shadow:0 10px 24px -14px rgba(0,0,31,.5)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-per,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-num{font-family:Inter,sans-serif!important;font-size:1.15rem!important;color:#F3EEE3!important;opacity:.7!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-badge{background:#A98D52!important;color:#00001F!important;font-family:Inter,sans-serif!important;font-size:.95rem!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:none!important;padding:.5rem 1.4rem!important;border-radius:0!important;top:-1px!important}
+
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all{box-shadow:0 30px 70px -36px rgba(0,0,31,.75)!important}
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-unit,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer.kpz-all .kpz-inc{opacity:.7!important}
+@media (max-width:640px){html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer .kpz-feats li,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer .kpz-feats li span{font-size:1.15rem!important}html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer{padding:2.4rem 1.5rem 2.2rem!important}html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer .kpz-name{font-size:2.3rem!important}html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer .kpz-amt{font-size:3.8rem!important}}
+
+/* 2026-11-03 00:35 - centre CTA label */
+html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer .kpz-cta .kpz-enroll-title,html:root:root:root:root:root:root:root body#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer .kpz-cta > span{display:flex!important;align-items:center!important;justify-content:center!important;height:auto!important;min-height:0!important;line-height:1!important;padding:0!important;margin:0!important;width:100%!important}

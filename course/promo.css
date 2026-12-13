@@ -1,0 +1,27 @@
+#tuition{padding:0;background:#fff}
+#tuition .gift:not([hidden]){display:block;max-width:none;border:0;border-radius:0;box-shadow:none}
+#tuition iframe{width:100%;height:1200px;border:0;display:block}
+#tuition #ended{color:var(--navy);padding:70px;text-align:center}
+#flight{position:relative;isolation:isolate;background:#070b22;color:white;overflow:hidden}
+#flight video,#flight:before{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;z-index:-2}
+#flight:before{content:"";background:linear-gradient(90deg,#020524fa,#060828db 40%,#00031d08 89%);z-index:-1}
+.flight-copy{max-width:630px;padding:clamp(45px,5vw,84px) 0}
+#flight .flight-k{font:600 14px/1.4 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f9d397}
+#flight h2{font:600 clamp(52px,5.4vw,80px)/.98 'Cormorant Garamond',serif;color:white;letter-spacing:-.03em;margin:16px 0 25px}
+#flight h2 em{display:block;color:#ffe0a4}
+#flight p{font:400 19px/1.5 Inter,sans-serif;color:#fff;margin:0 0 18px}
+#flight .other{display:block;text-decoration:underline;margin:20px 0;font:600 16px/1.45 Inter;color:#ffdea1}
+#flight small{display:block;font:400 14px/1.5 Inter;color:white}
+#flight small a,.codebox a{text-decoration:underline;color:inherit}
+#fa-ck .codebox{background:#fff8e9;color:#08183c;border-radius:14px;padding:18px;margin:18px 0;font:500 16px/1.4 Inter,sans-serif}
+#fa-ck .codebox label{font-weight:700;color:#08183c}
+#fa-ck .codebox div{display:flex;gap:8px;margin:10px 0}
+#fa-ck .codebox input{width:0;flex:1;padding:10px;border:1px solid #c5ac7b;background:white;color:#08183c;border-radius:6px;font:600 16px Inter}
+#fa-ck .codebox button{font:700 15px Inter;background:#102551;color:white;border:0;border-radius:6px;padding:10px;cursor:pointer}
+#fa-ck .codebox p,#fa-ck .codebox small{font:500 15px/1.4 Inter;color:#08183c;margin:5px 0}
+#fa-ck .fa-ck-promo[hidden]{display:none!important}
+@media(max-width:760px){#flight:before{background:linear-gradient(0deg,#030529 12%,#030529d9 64%,#03052900 100%)}.flight-copy{padding:190px 0 40px}#flight p{font-size:17px}#flight h2{font-size:48px!important}#flight .btn{font-size:16px;letter-spacing:0}}
+#tuition .gift[hidden],#flight[hidden],#enrollConsole[hidden],[data-draw][hidden]{display:none!important}
+#tuition{scroll-margin-top:80px}
+@media(max-width:760px){body:has(#flight.in-view) #enrollConsole{display:none!important}}
+html body #tuition .gift button[data-fa-buy][hidden]{display:none!important}

@@ -1,0 +1,417 @@
+/* Capsules mobile recovery: native sliders and one readable type scale.
+   Presentation only. Checkout, forms, tracking and attribution untouched. */
+.fa-mobile-rail-nav { display:none; }
+.kps-stat-broadcast { display:none; }
+@media (max-width:767px) {
+  html:root:root:root:root:root:root:root:root:root:root { scroll-behavior:auto !important; overflow-x:clip !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page {
+    overflow-x:clip !important; overscroll-behavior-y:auto !important;
+    font-family:Inter,Arial,sans-serif !important; -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(#fa-mobile-override) {
+    background-attachment:scroll !important; scroll-margin-top:56px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(#top):not(#fa-mobile-override) {
+    padding-top:40px !important; padding-bottom:40px !important;
+    padding-left:0 !important; padding-right:0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(#top):not(#fa-mobile-override) .kps-wrap {
+    box-sizing:border-box !important; width:100% !important; max-width:100% !important;
+    padding-left:22px !important; padding-right:22px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(#fa-mobile-override) :is(p,li,.kps-sub,.what,.kps-hero-lead) {
+    font-family:Inter,Arial,sans-serif !important; font-size:17px !important; line-height:1.5 !important;
+    letter-spacing:normal !important; font-style:normal !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(#fa-mobile-override) :is(h2,.kps-h2) {
+    font-family:"Cormorant Garamond",Georgia,serif !important; font-size:34px !important; line-height:1.1 !important;
+    letter-spacing:-.02em !important; margin-bottom:16px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(#fa-mobile-override) h3 {
+    font-family:"Cormorant Garamond",Georgia,serif !important; font-size:28px !important; line-height:1.15 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #top .sub,
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #top .sub .kps-hero-price {
+    font-size:17px !important; line-height:1.45 !important;
+  }
+  /* Restore the existing slider controls and event handlers, previously hidden by v6. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) .fa-sl-bar {
+    display:block !important; margin:0 0 14px !important; color:#0B1340 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) .fa-sl-tabs {
+    display:flex !important; gap:8px !important; overflow-x:auto !important; padding:2px 0 10px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) .fa-sl-tab {
+    font:600 15px/1.25 Inter,Arial,sans-serif !important; min-height:44px !important;
+    padding:10px 12px !important; border-radius:6px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) .fa-sl-hint {
+    display:flex !important; font:500 15px/1.4 Inter,Arial,sans-serif !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) .fa-sl-wrap {
+    position:relative !important; width:100% !important; overflow:visible !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) .fa-sl-next {
+    display:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) [data-fa-sl] {
+    display:flex !important; flex-flow:row nowrap !important; grid-template-columns:none !important;
+    width:100% !important; max-width:100% !important; margin:0 !important;
+    padding:6px 0 18px !important; gap:14px !important;
+    overflow-x:auto !important; overflow-y:hidden !important;
+    scroll-snap-type:x proximity !important; scroll-padding:0 !important;
+    overscroll-behavior:auto !important; touch-action:auto !important;
+    -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) [data-fa-sl] > * {
+    box-sizing:border-box !important; flex:0 0 calc(100% - 20px) !important;
+    width:calc(100% - 20px) !important; max-width:calc(100% - 20px) !important;
+    min-width:0 !important; margin:0 !important; scroll-snap-align:start !important;
+    scroll-snap-stop:normal !important; transform:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-grid article.kpz-card.fa-cap-offer {
+    padding:28px 20px 24px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-card :is(.kpz-sub,.kpz-pay,.kpz-pay *,.kpz-percap,.kpz-feats li,.kpz-feats li span) {
+    font-family:Inter,Arial,sans-serif !important; font-size:17px !important; line-height:1.45 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-card .kpz-name {
+    font-family:"Cormorant Garamond",Georgia,serif !important; font-size:32px !important; line-height:1.1 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #capsules .kps-card .title {
+    font-family:"Cormorant Garamond",Georgia,serif !important; font-size:34px !important; line-height:1.08 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #capsules .kps-card .meta {
+    display:flex !important; flex-wrap:wrap !important; gap:12px 18px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #capsules .kps-card .meta small {
+    font:500 14px/1.3 Inter,Arial,sans-serif !important; white-space:normal !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #capsule-teachers .cap-teacher p {
+    font-size:17px !important; line-height:1.5 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page .kps-hero .bg video,
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(#fa-mobile-override) {
+    background-attachment:scroll !important;
+  }
+  /* One clear hero hierarchy: statement, description, facts, price, action. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-h1 {
+    font-family:var(--serif) !important; font-weight:600 !important; font-style:normal !important;
+    font-size:clamp(44px,12vw,50px) !important; line-height:.98 !important;
+    margin-bottom:16px !important; letter-spacing:-.025em !important; color:#fff !important;
+    text-wrap:balance; text-shadow:none !important; filter:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-hero-highlight {
+    color:var(--kneon2) !important; -webkit-text-fill-color:var(--kneon2) !important; background:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-h1 .gi {
+    font-size:32px !important; line-height:1.1 !important; margin-top:8px !important;
+    color:#fff !important; -webkit-text-fill-color:#fff !important; background:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-intro {
+    font-size:20px !important; line-height:1.4 !important; margin:0 0 28px !important;
+    color:#fff !important; max-width:100% !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-hero-facts {
+    border-top:1px solid rgba(255,255,255,.35); padding-top:16px; margin-bottom:14px;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-hero-facts p {
+    font-size:19px !important; line-height:1.38 !important; margin:0 0 4px !important;
+    color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-hero-offer {
+    margin:0 0 16px !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-hero-offer > strong {
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px;
+    font:600 32px/1.2 Inter,Arial,sans-serif !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-hero-offer strong span {
+    font:400 20px/1.4 Inter,Arial,sans-serif !important; color:#fff !important; white-space:nowrap;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .kps-hero-offer > span {
+    display:block; font:400 20px/1.4 Inter,Arial,sans-serif !important; margin-top:5px; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section#top .cta :is(.tp,.fa-refund-banner) {
+    font-size:17px !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page.fa-hero-visible .fa-float-cta {
+    display:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page section:not(.kps-final) .kps-kicker {
+    display:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page .fa-mobile-rail-nav {
+    display:flex !important; align-items:center; gap:8px; margin:18px 0 12px;
+    font:500 15px/1.4 Inter,Arial,sans-serif; color:inherit;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page .fa-mobile-rail-nav > span { flex:1; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page .fa-mobile-rail-nav > button {
+    width:44px; height:44px; border:1px solid currentColor; border-radius:5px;
+    color:inherit; background:transparent; font:24px/1 Arial,sans-serif; cursor:pointer;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page .fa-mobile-rail-nav > button:disabled {
+    opacity:.35; cursor:default;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page [data-fa-mobile-rail] {
+    display:flex !important; flex-flow:row nowrap !important; width:100% !important;
+    gap:14px !important; padding:4px 0 16px !important; margin:0 !important;
+    overflow-x:auto !important; overflow-y:hidden !important; scrollbar-width:thin;
+    scroll-snap-type:x proximity; scroll-padding:0; overscroll-behavior:auto; touch-action:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page [data-fa-mobile-rail] > * {
+    flex:0 0 calc(100% - 20px) !important; width:calc(100% - 20px) !important;
+    max-width:calc(100% - 20px) !important; min-width:0 !important; box-sizing:border-box;
+    margin:0 !important; scroll-snap-align:start; align-self:stretch;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #learn .cols > .col {
+    padding:24px 20px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-top {
+    min-height:0 !important; height:auto !important; margin:0 0 14px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-pricebox { padding-top:14px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-pay { margin:8px 0 16px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-cta { margin-top:10px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-inc {
+    margin:18px 0 8px !important; padding:16px 0 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .kpz-feats {
+    gap:12px !important; margin-bottom:12px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page #offers .fa-refund {
+    margin-top:12px !important; padding-top:12px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page .site-footer .footer-top {
+    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:24px 18px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa.cap-page .site-footer .footer-brand {
+    grid-column:1/-1 !important;
+  }
+  /* Readability scale across every mobile section, not only the hero. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section :is(p,li,.kps-sub,.what,.cap-bio,.cap-role,.kpz-sub,.kpz-pay,.kpz-pay *,.kpz-feats li span) {
+    font-family:Inter,Arial,sans-serif !important; font-size:17px !important;
+    line-height:1.5 !important; letter-spacing:normal !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section :is(h2,.kps-h2) {
+    font-size:32px !important; line-height:1.12 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section :is(h3,h4) {
+    font-size:24px !important; line-height:1.2 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section .kpz-name {
+    font-size:30px !important; line-height:1.12 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section h5 {
+    font-size:20px !important; line-height:1.25 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page .kps-lessons .kps-grid {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section :is(.lab,.s,.k,.cap-film-caption,.kpz-percap,.kpz-promo-msg,.kpz-per,.meta small,.fa-sl-hint,.fa-mobile-rail-nav,.kps-pay,.kps-pay span,.kps-stats span,.big>span,.rc span,.eyebrow,.tp) {
+    font-family:Inter,Arial,sans-serif !important; font-size:15px !important; line-height:1.45 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section :is(.kps-btn,.kpz-cta,.fa-sl-tab,.kps-card .action) {
+    font-size:17px !important; line-height:1.3 !important; min-height:52px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #faq summary {
+    font-size:18px !important; line-height:1.3 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page .site-footer :is(p,a) {
+    font-size:15px !important; line-height:1.5 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #top .kps-hero-facts p {
+    font-size:18px !important; color:#fff !important;
+  }
+  /* Use the existing Capsules white/blue text palette, not a new accent colour. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-h1 .gi {
+    color:var(--kneon2) !important; -webkit-text-fill-color:var(--kneon2) !important;
+    background:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-highlight,
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-offer > strong {
+    color:var(--kneon2) !important; -webkit-text-fill-color:var(--kneon2) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-facts strong {
+    color:var(--kneon2) !important; -webkit-text-fill-color:var(--kneon2) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-offer strong span {
+    color:#fff !important; -webkit-text-fill-color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #capsules .kps-card {
+    height:auto !important; min-height:560px !important; max-height:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #capsules .kps-card .title {
+    font-size:38px !important; line-height:1.08 !important;
+  }
+  /* Secondary hero details stay subordinate to the headline and opening copy. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-facts p {
+    font-size:20px !important; line-height:1.4 !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-facts strong {
+    color:#fff !important; -webkit-text-fill-color:#fff !important; font-weight:600 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-offer > strong {
+    font-size:14px !important; line-height:1.4 !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-offer strong span,
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-offer > span {
+    font-size:14px !important; line-height:1.4 !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .cta :is(.tp,.fa-refund-banner),
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats span {
+    font-size:18px !important; line-height:1.35 !important; color:#fff !important;
+  }
+  /* More air around the opening copy and price; format facts form one editorial strip. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-h1 {
+    margin-bottom:40px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-h1 .gi {
+    font-family:var(--serif) !important; font-weight:500 !important; font-style:italic !important;
+    font-size:clamp(30px,8.2vw,32px) !important; line-height:1.15 !important; margin-top:10px !important;
+    color:var(--kblue-text) !important; -webkit-text-fill-color:var(--kblue-text) !important;
+    letter-spacing:-.01em !important; text-shadow:none !important; filter:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-highlight {
+    color:var(--gold-soft) !important; -webkit-text-fill-color:var(--gold-soft) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-hero-offer {
+    margin-top:20px !important; margin-bottom:20px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats {
+    display:grid !important; grid-template-columns:1.15fr .85fr !important;
+    gap:24px !important; margin:30px -20px -28px !important; padding:28px 20px !important;
+    width:calc(100% + 40px) !important; max-width:none !important; box-sizing:border-box !important;
+    border:0 !important; border-top:1px solid rgba(var(--kneon-rgb),.45) !important;
+    border-bottom:1px solid rgba(255,255,255,.18) !important;
+    border-radius:0 !important; background:var(--navy) !important; box-shadow:none !important;
+    backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats::before {
+    content:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div {
+    padding:0 !important; min-width:0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div:nth-child(2) {
+    text-align:right !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div:nth-child(-n+2) b {
+    font:600 80px/1 var(--serif) !important;
+    letter-spacing:normal !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div:nth-child(2) b {
+    color:var(--kneon2) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats span {
+    font:400 20px/1.3 Inter,Arial,sans-serif !important; margin-top:8px !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div:nth-child(n+3) {
+    grid-column:1/-1 !important; display:grid !important; grid-template-columns:112px minmax(0,1fr) !important;
+    gap:20px !important; align-items:center !important; border-top:1px solid rgba(255,255,255,.2) !important;
+    padding-top:20px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div:nth-child(n+3) b {
+    display:flex !important; align-items:baseline !important; gap:5px !important;
+    font:600 42px/1 var(--serif) !important; color:#fff !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats b small {
+    font:400 20px/1 Inter,Arial,sans-serif !important; margin:0 !important; color:#fff !important;
+    letter-spacing:normal !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div:nth-child(n+3) span {
+    margin:0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats > div:last-child b {
+    font-size:30px !important; align-items:center !important; gap:8px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stat-broadcast {
+    display:block !important; flex:none !important; color:var(--kneon2) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top :is(.kps-h1,.kps-h1 span,.kps-hero-intro,.kps-hero-facts,.kps-hero-offer,.kps-stats,.kps-stats b) {
+    text-shadow:none !important; filter:none !important; font-synthesis:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .kps-stats b {
+    font-variant-numeric:lining-nums tabular-nums !important;
+    font-feature-settings:"lnum" 1,"tnum" 1 !important; font-style:normal !important;
+  }
+  /* Brand display face with supported lining figures; body and UI keep the brand sans face. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(.kps-stats b,#how .n,#learn .big b,.kps-reveal .kps-stat b,.kps-card .meta b) {
+    font-family:var(--serif) !important; font-weight:600 !important; font-style:normal !important;
+    font-variant-numeric:lining-nums tabular-nums !important;
+    font-feature-settings:"lnum" 1,"tnum" 1 !important;
+    text-shadow:none !important; filter:none !important; font-synthesis:none !important;
+  }
+  /* Existing Trustpilot vector assets, aligned on one clean mobile row. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .cta {
+    gap:12px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .cta .tp {
+    display:grid !important; grid-template-columns:minmax(0,88px) minmax(0,108px) auto !important;
+    align-items:center !important; justify-content:center !important; gap:8px !important;
+    width:100% !important; max-width:100% !important; margin:18px 0 0 !important;
+    white-space:nowrap !important; text-shadow:none !important; filter:none !important; transform:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .tp :is(.tp-logo,.tp-stars) {
+    display:block !important; width:100% !important; height:auto !important; max-width:100% !important;
+    filter:none !important; transform:none !important; image-rendering:auto !important;
+    border-radius:0 !important; clip-path:none !important; box-shadow:none !important; object-fit:contain !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .tp .tp-rating-label {
+    font:600 14px/1.25 var(--sans) !important; color:#fff !important;
+    letter-spacing:normal !important; text-shadow:none !important; filter:none !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page section#top .fa-refund-banner {
+    margin-top:8px !important;
+  }
+}
+
+/* 2026-11-16 mobile scale fix: teacher cards stack photo above full-width text (no narrow text column beside the photo). */
+@media (max-width:767px) {
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #capsule-teachers .cap-teacher { display:block !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #capsule-teachers .cap-teacher .cap-portrait { width:160px !important; max-width:160px !important; aspect-ratio:4/5 !important; height:auto !important; margin:0 0 14px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #capsule-teachers .cap-teacher-copy { text-align:left !important; width:100% !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #capsule-teachers .cap-teacher-copy h3 { font-size:28px !important; margin:0 0 4px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page #capsule-teachers .cap-teacher-copy .cap-role { font-size:17px !important; margin:0 0 8px !important; }
+}
+/* 2026-11-16: no clipped chip/tab rows on phones; swiping + the "Swipe to…" hint stay. */
+@media (max-width:767px) {
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page .fa-sl-tabs { display:none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa.cap-page .fa-sl-bar { margin-top:0 !important; }
+}
+/* 2026-11-16b: one type scale on phones (titles 40/32/24-30, numbers 30-56, body 17, labels 15). */
+@media (max-width:767px) {
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page section.kps-hero h1.kps-h1 { font-size:40px !important; line-height:1.08 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page section.kps-hero h1.kps-h1 .gi { font-size:inherit !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page section.kps-hero p.kps-hero-lead { font:400 18px/1.5 Inter,Arial,sans-serif !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kps-hero-price strong { font-size:20px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kps-stats > div > b { font-size:40px !important; line-height:1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kps-stat > b { font-size:34px !important; line-height:1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(.kps-rail .cell .n, .row .t .n) { font-size:30px !important; line-height:1.05 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kpz-price .kpz-amt { font-size:56px !important; line-height:1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kpz-price .kpz-cur { font-size:30px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kps-cards .kps-card .title { font-size:30px !important; line-height:1.1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(span.meta b, a.rc b, figure.kpx-vid figcaption b) { font-size:19px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kps-steps .kps-step .r { font-size:22px !important; }
+  /* Sliders: next card clearly peeks; one control row (counter + arrows) above every slider. */
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(#capsules,#offers,#capsule-teachers) [data-fa-sl] > * { flex:0 0 84% !important; width:84% !important; max-width:84% !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page [data-fa-mobile-rail] > * { flex:0 0 84% !important; width:84% !important; max-width:84% !important; min-width:0 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(.fa-sl-bar.fa-mobile-rail-nav, .fa-mobile-rail-nav) { display:flex !important; align-items:center !important; gap:10px !important; margin:0 0 12px !important; font:600 15px/1.3 Inter,Arial,sans-serif !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(.fa-sl-bar.fa-mobile-rail-nav, .fa-mobile-rail-nav) > span, html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .fa-sl-bar .fa-sl-hint { flex:1 !important; font:600 15px/1.3 Inter,Arial,sans-serif !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(.fa-sl-bar, .fa-mobile-rail-nav) > button { width:48px !important; height:48px !important; min-height:48px !important; border-radius:10px !important; border:2px solid #0b1b3f !important; background:#fff !important; color:#0b1b3f !important; font:700 22px/1 Inter,Arial,sans-serif !important; display:inline-flex !important; align-items:center !important; justify-content:center !important; opacity:1 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(.fa-sl-bar, .fa-mobile-rail-nav) > button:last-child { background:#0b1b3f !important; color:#fff !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(.fa-sl-bar, .fa-mobile-rail-nav) > button:disabled { opacity:.3 !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .fa-sl-hint .fa-sl-arrow { display:none !important; }
+}
+/* 2026-11-16c: less gold, no yellow numbers, no pills (phones). Blue = same blue as the Enroll button. */
+@media (max-width:767px) {
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page #offers :is(.kpz-cur,.kpz-amt,.kpz-off,.kpz-pay,.kpz-pay b,.kpz-dot) { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page #offers .kpz-sub { color:#9fd0ff !important; -webkit-text-fill-color:#9fd0ff !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page :is(a.kps-btn.kps-btn-gold, button.kpz-cta, a.btn.btn-gold) { background:linear-gradient(#5eb6ff,#2e8be6) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; border-color:transparent !important; box-shadow:none !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kps-card span.action.kps-pill { background:transparent !important; color:#fff !important; -webkit-text-fill-color:#fff !important; border:2px solid #fff !important; border-radius:10px !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .kpz-badge { background:#2e8be6 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+  html:root:root:root:root:root:root:root:root:root:root body#fa#fa#fa#fa#fa.cap-page .cs-tag { color:#9fd0ff !important; -webkit-text-fill-color:#9fd0ff !important; }
+  /* floating Enroll hides while the price cards or a slider control row are on screen, so it never covers them */
+  body.fa-float-hide #faFloatCta { opacity:0 !important; pointer-events:none !important; }
+}
