@@ -11,8 +11,14 @@ fetch('films.json?v=31').then(r=>r.json()).then(films=>{
 const priority=['ugc1','ugc2','see-hear','philippe'];const rank=id=>priority.includes(id)?priority.indexOf(id):10;
 films.sort((a,b)=>rank(a.id)-rank(b.id));for(const {id,title,group} of films){
 let file='media/'+id,box=document.createElement('article');box.dataset.group=group;const caption=group==='Giveaway'?(id==='xmas-students'?'Enrolled December 1–18? Use your signup date to enter. ':'')+captions.prize:captions.course+(id==='xmas-vendome'?'\n\nEligible enrollments using the code enter automatically through December 18. '+captions.prize:'');
-box.innerHTML='<video aria-label="'+title+'" playsinline controls preload="none" poster="'+file+'.jpg" src="'+file+'.mp4"></video><small>'+group+(id.startsWith('ugc')?' · AI presenter':'')+'</small><h2>'+title+'</h2><footer><a download href="'+file+'.mp4">MP4 ↓</a><a download href="'+file+'.jpg">Cover ↓</a><button>Copy caption</button></footer><details><summary>Ad copy</summary><p></p></details>';box.querySelector('p').textContent=caption;
+box.innerHTML='<video aria-label="'+title+'" muted loop playsinline controls preload="none" data-src="'+file+'.mp4?v=motion2"></video><small>'+group+(id.startsWith('ugc')?' · AI presenter':'')+'</small><h2>'+title+'</h2><footer><a download href="'+file+'.mp4?v=motion2">Video ↓</a><a download href="'+file+'.jpg">JPG ↓</a><button>Copy caption</button></footer><details><summary>Ad copy</summary><p></p></details>';box.querySelector('p').textContent=caption;
+const movie=box.querySelector('video');movie.defaultMuted=true;movie.muted=true;watch.observe(movie);
 box.querySelector('button').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(caption);b.textContent='Copied';setTimeout(()=>b.textContent='Copy caption',1600)}catch{box.querySelector('details').open=true;getSelection().selectAllChildren(box.querySelector('p'))}};grid.append(box)}
 for(const item of ['All',...new Set(films.map(f=>f.group))]){let bt=document.createElement('button');bt.textContent=item+' '+films.filter(f=>item==='All'||f.group===item).length;bt.onclick=()=>{for(const other of nav.children)other.setAttribute('aria-pressed',bt===other);let n=0;for(const box of grid.children){box.hidden=item!=='All'&&box.dataset.group!==item;if(box.hidden)box.querySelector('video').pause();else n++}document.querySelector('#count').textContent=n+' reels'};nav.append(bt)}nav.firstChild.click()});
-document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true)
+const watch=new IntersectionObserver(items=>items.forEach(({target:v,intersectionRatio:ratio})=>{
+if(ratio>=.23){if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{if(v.paused)v.controls=true})}
+else if(!v.paused){v.pause();v.muted=true}
+}),{threshold:[0,.23]});
+document.addEventListener('volumechange',e=>{if(!e.target.muted)document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.muted=true})},true);
+document.querySelector('.top span').textContent='Reels play muted · Tap the speaker for sound';
 </script></body></html>
